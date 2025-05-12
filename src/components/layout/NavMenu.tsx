@@ -1,7 +1,6 @@
 
 import React from "react";
 import { Menu, X } from "lucide-react";
-import { SidebarTrigger } from "@/components/ui/sidebar";
 
 interface NavMenuProps {
   isMenuOpen: boolean;
@@ -10,7 +9,7 @@ interface NavMenuProps {
 
 const NavMenu = ({ isMenuOpen, toggleMenu }: NavMenuProps) => {
   return (
-    <div className="lg:hidden flex items-center">
+    <div className="lg:hidden">
       <button onClick={toggleMenu} className="text-fabrom-primary p-2">
         {isMenuOpen ? (
           <X size={24} className="text-fabrom-primary" />
@@ -18,9 +17,6 @@ const NavMenu = ({ isMenuOpen, toggleMenu }: NavMenuProps) => {
           <Menu size={24} className="text-fabrom-primary" />
         )}
       </button>
-      <div className="ml-2 hidden md:block lg:hidden">
-        <SidebarTrigger />
-      </div>
     </div>
   );
 };
