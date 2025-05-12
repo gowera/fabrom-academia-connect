@@ -1,3 +1,4 @@
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -35,19 +36,12 @@
     --radius: 0.5rem;
 
     --sidebar-background: 0 0% 98%;
-
     --sidebar-foreground: 240 5.3% 26.1%;
-
     --sidebar-primary: 240 5.9% 10%;
-
     --sidebar-primary-foreground: 0 0% 98%;
-
     --sidebar-accent: 240 4.8% 95.9%;
-
     --sidebar-accent-foreground: 240 5.9% 10%;
-
     --sidebar-border: 220 13% 91%;
-
     --sidebar-ring: 217.2 91.2% 59.8%;
   }
 
@@ -96,6 +90,52 @@
   }
 
   body {
-    @apply bg-background text-foreground;
+    @apply bg-white text-fabrom-dark font-sans;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-montserrat font-bold;
+  }
+
+  h1 {
+    @apply text-4xl md:text-5xl lg:text-6xl;
+  }
+
+  h2 {
+    @apply text-3xl md:text-4xl;
+  }
+
+  h3 {
+    @apply text-2xl md:text-3xl;
+  }
+
+  a {
+    @apply transition-colors duration-200;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-fabrom-primary hover:bg-fabrom-primary/90 text-white font-medium py-2 px-4 rounded transition-all shadow-md hover:shadow-lg;
+  }
+
+  .btn-secondary {
+    @apply bg-fabrom-secondary hover:bg-fabrom-secondary/90 text-white font-medium py-2 px-4 rounded transition-all shadow-md hover:shadow-lg;
+  }
+
+  .btn-outline {
+    @apply border-2 border-fabrom-primary text-fabrom-primary hover:bg-fabrom-primary/10 font-medium py-2 px-4 rounded transition-all;
+  }
+
+  .section-padding {
+    @apply py-16 md:py-24;
+  }
+
+  .card-gradient {
+    @apply bg-gradient-to-br from-fabrom-primary to-fabrom-primary/90;
+  }
+
+  .nav-link {
+    @apply relative px-2 py-1 transition-colors duration-200 hover:text-fabrom-secondary after:content-[''] after:absolute after:w-full after:scale-x-0 after:h-0.5 after:bottom-0 after:left-0 after:bg-fabrom-secondary after:origin-bottom-right after:transition-transform after:duration-300 hover:after:scale-x-100 hover:after:origin-bottom-left;
   }
 }
