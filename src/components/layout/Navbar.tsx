@@ -3,6 +3,15 @@ import React, { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { Menu, X, ChevronDown, Globe, User } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import {
+  NavigationMenu,
+  NavigationMenuContent,
+  NavigationMenuItem,
+  NavigationMenuLink,
+  NavigationMenuList,
+  NavigationMenuTrigger,
+} from "@/components/ui/navigation-menu";
+import { cn } from "@/lib/utils";
 
 const Navbar = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -30,30 +39,32 @@ const Navbar = () => {
 
   const closeMenu = () => setIsMenuOpen(false);
 
-  const navLinks = [
-    { name: "Accueil", path: "/" },
-    {
-      name: "À propos",
-      path: "/a-propos",
-      dropdown: [
-        { name: "Notre histoire", path: "/a-propos#histoire" },
-        { name: "Équipe dirigeante", path: "/a-propos#equipe" },
-        { name: "Vision & mission", path: "/a-propos#vision" },
-      ],
-    },
-    {
-      name: "Offres de formation",
-      path: "/formations",
-      dropdown: [
-        { name: "Licences", path: "/formations/licences" },
-        { name: "Masters", path: "/formations/masters" },
-        { name: "Doctorats", path: "/formations/doctorats" },
-      ],
-    },
-    { name: "Admission", path: "/admission" },
-    { name: "Diplômes", path: "/diplomes" },
-    { name: "Actualités", path: "/actualites" },
-    { name: "Contact", path: "/contact" },
+  // Sous-menu pour "À propos"
+  const aboutLinks = [
+    { name: "Notre histoire", path: "/a-propos#histoire" },
+    { name: "Équipe dirigeante", path: "/a-propos#equipe" },
+    { name: "Vision & mission", path: "/a-propos#vision" },
+  ];
+
+  // Sous-menu pour "Offres de formation"
+  const formationLinks = [
+    { name: "Licences", path: "/formations/licences" },
+    { name: "Masters", path: "/formations/masters" },
+    { name: "Doctorats", path: "/formations/doctorats" },
+  ];
+
+  // Sous-menu pour "Admission"
+  const admissionLinks = [
+    { name: "Procédure d'inscription", path: "/admission/procedure" },
+    { name: "Frais de scolarité", path: "/admission/frais" },
+    { name: "Calendrier académique", path: "/admission/calendrier" },
+  ];
+
+  // Sous-menu pour "Ressources"
+  const resourceLinks = [
+    { name: "Bibliothèque en ligne", path: "/ressources/bibliotheque" },
+    { name: "Publications", path: "/ressources/publications" },
+    { name: "Recherche", path: "/ressources/recherche" },
   ];
 
   return (
@@ -72,44 +83,114 @@ const Navbar = () => {
           </Link>
 
           {/* Navigation Links - Desktop */}
-          <div className="hidden lg:flex items-center space-x-6">
-            {navLinks.map((link) => (
-              <div key={link.name} className="relative group">
-                {link.dropdown ? (
-                  <>
-                    <button
-                      onClick={() => toggleDropdown(link.name)}
-                      className="nav-link flex items-center"
-                    >
-                      {link.name}
-                      <ChevronDown size={16} className="ml-1" />
-                    </button>
-                    {activeDropdown === link.name && (
-                      <div className="absolute mt-2 w-56 bg-white rounded-md shadow-lg py-1 z-10">
-                        {link.dropdown.map((item) => (
-                          <Link
-                            key={item.name}
-                            to={item.path}
-                            className="block px-4 py-2 text-sm text-fabrom-dark hover:bg-fabrom-light hover:text-fabrom-primary"
-                            onClick={closeMenu}
-                          >
-                            {item.name}
-                          </Link>
-                        ))}
-                      </div>
-                    )}
-                  </>
-                ) : (
-                  <Link
-                    to={link.path}
-                    className="nav-link"
-                    onClick={closeMenu}
-                  >
-                    {link.name}
+          <div className="hidden lg:block">
+            <NavigationMenu>
+              <NavigationMenuList className="flex items-center space-x-1">
+                <NavigationMenuItem>
+                  <Link to="/" className="nav-link px-4 py-2 block">
+                    Accueil
                   </Link>
-                )}
-              </div>
-            ))}
+                </NavigationMenuItem>
+                
+                <NavigationMenuItem>
+                  <NavigationMenuTrigger>À propos</NavigationMenuTrigger>
+                  <NavigationMenuContent>
+                    <ul className="grid w-[300px] gap-1 p-2">
+                      {aboutLinks.map((item) => (
+                        <li key={item.name}>
+                          <NavigationMenuLink asChild>
+                            <Link
+                              to={item.path}
+                              className="block select-none space-y-1 rounded-md p-3 leading-none no-underline outline-none transition-colors hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground"
+                            >
+                              <div className="text-sm font-medium leading-none">{item.name}</div>
+                            </Link>
+                          </NavigationMenuLink>
+                        </li>
+                      ))}
+                    </ul>
+                  </NavigationMenuContent>
+                </NavigationMenuItem>
+                
+                <NavigationMenuItem>
+                  <NavigationMenuTrigger>Formations</NavigationMenuTrigger>
+                  <NavigationMenuContent>
+                    <ul className="grid w-[300px] gap-1 p-2">
+                      {formationLinks.map((item) => (
+                        <li key={item.name}>
+                          <NavigationMenuLink asChild>
+                            <Link
+                              to={item.path}
+                              className="block select-none space-y-1 rounded-md p-3 leading-none no-underline outline-none transition-colors hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground"
+                            >
+                              <div className="text-sm font-medium leading-none">{item.name}</div>
+                            </Link>
+                          </NavigationMenuLink>
+                        </li>
+                      ))}
+                    </ul>
+                  </NavigationMenuContent>
+                </NavigationMenuItem>
+                
+                <NavigationMenuItem>
+                  <NavigationMenuTrigger>Admission</NavigationMenuTrigger>
+                  <NavigationMenuContent>
+                    <ul className="grid w-[300px] gap-1 p-2">
+                      {admissionLinks.map((item) => (
+                        <li key={item.name}>
+                          <NavigationMenuLink asChild>
+                            <Link
+                              to={item.path}
+                              className="block select-none space-y-1 rounded-md p-3 leading-none no-underline outline-none transition-colors hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground"
+                            >
+                              <div className="text-sm font-medium leading-none">{item.name}</div>
+                            </Link>
+                          </NavigationMenuLink>
+                        </li>
+                      ))}
+                    </ul>
+                  </NavigationMenuContent>
+                </NavigationMenuItem>
+                
+                <NavigationMenuItem>
+                  <Link to="/diplomes" className="nav-link px-4 py-2 block">
+                    Diplômes
+                  </Link>
+                </NavigationMenuItem>
+                
+                <NavigationMenuItem>
+                  <NavigationMenuTrigger>Ressources</NavigationMenuTrigger>
+                  <NavigationMenuContent>
+                    <ul className="grid w-[300px] gap-1 p-2">
+                      {resourceLinks.map((item) => (
+                        <li key={item.name}>
+                          <NavigationMenuLink asChild>
+                            <Link
+                              to={item.path}
+                              className="block select-none space-y-1 rounded-md p-3 leading-none no-underline outline-none transition-colors hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground"
+                            >
+                              <div className="text-sm font-medium leading-none">{item.name}</div>
+                            </Link>
+                          </NavigationMenuLink>
+                        </li>
+                      ))}
+                    </ul>
+                  </NavigationMenuContent>
+                </NavigationMenuItem>
+                
+                <NavigationMenuItem>
+                  <Link to="/actualites" className="nav-link px-4 py-2 block">
+                    Actualités
+                  </Link>
+                </NavigationMenuItem>
+                
+                <NavigationMenuItem>
+                  <Link to="/contact" className="nav-link px-4 py-2 block">
+                    Contact
+                  </Link>
+                </NavigationMenuItem>
+              </NavigationMenuList>
+            </NavigationMenu>
           </div>
 
           {/* Actions */}
@@ -147,48 +228,130 @@ const Navbar = () => {
       {isMenuOpen && (
         <div className="lg:hidden bg-white border-t">
           <div className="container mx-auto px-4 py-4 space-y-4">
-            {navLinks.map((link) => (
-              <div key={link.name} className="space-y-2">
-                {link.dropdown ? (
-                  <>
-                    <button
-                      onClick={() => toggleDropdown(link.name)}
-                      className="flex items-center justify-between w-full py-2 border-b border-gray-100"
+            <Link to="/" className="block py-2 border-b border-gray-100" onClick={closeMenu}>
+              Accueil
+            </Link>
+            <div className="space-y-2">
+              <button
+                onClick={() => toggleDropdown("À propos")}
+                className="flex items-center justify-between w-full py-2 border-b border-gray-100"
+              >
+                <span>À propos</span>
+                <ChevronDown
+                  size={16}
+                  className={`transform transition-transform ${
+                    activeDropdown === "À propos" ? "rotate-180" : ""
+                  }`}
+                />
+              </button>
+              {activeDropdown === "À propos" && (
+                <div className="ml-4 space-y-2 py-2">
+                  {aboutLinks.map((item) => (
+                    <Link
+                      key={item.name}
+                      to={item.path}
+                      className="block py-2 text-fabrom-dark hover:text-fabrom-primary"
+                      onClick={closeMenu}
                     >
-                      <span>{link.name}</span>
-                      <ChevronDown
-                        size={16}
-                        className={`transform transition-transform ${
-                          activeDropdown === link.name ? "rotate-180" : ""
-                        }`}
-                      />
-                    </button>
-                    {activeDropdown === link.name && (
-                      <div className="ml-4 space-y-2 py-2">
-                        {link.dropdown.map((item) => (
-                          <Link
-                            key={item.name}
-                            to={item.path}
-                            className="block py-2 text-fabrom-dark hover:text-fabrom-primary"
-                            onClick={closeMenu}
-                          >
-                            {item.name}
-                          </Link>
-                        ))}
-                      </div>
-                    )}
-                  </>
-                ) : (
-                  <Link
-                    to={link.path}
-                    className="block py-2 border-b border-gray-100"
-                    onClick={closeMenu}
-                  >
-                    {link.name}
-                  </Link>
-                )}
-              </div>
-            ))}
+                      {item.name}
+                    </Link>
+                  ))}
+                </div>
+              )}
+            </div>
+            <div className="space-y-2">
+              <button
+                onClick={() => toggleDropdown("Formations")}
+                className="flex items-center justify-between w-full py-2 border-b border-gray-100"
+              >
+                <span>Offres de formation</span>
+                <ChevronDown
+                  size={16}
+                  className={`transform transition-transform ${
+                    activeDropdown === "Formations" ? "rotate-180" : ""
+                  }`}
+                />
+              </button>
+              {activeDropdown === "Formations" && (
+                <div className="ml-4 space-y-2 py-2">
+                  {formationLinks.map((item) => (
+                    <Link
+                      key={item.name}
+                      to={item.path}
+                      className="block py-2 text-fabrom-dark hover:text-fabrom-primary"
+                      onClick={closeMenu}
+                    >
+                      {item.name}
+                    </Link>
+                  ))}
+                </div>
+              )}
+            </div>
+            <div className="space-y-2">
+              <button
+                onClick={() => toggleDropdown("Admission")}
+                className="flex items-center justify-between w-full py-2 border-b border-gray-100"
+              >
+                <span>Admission</span>
+                <ChevronDown
+                  size={16}
+                  className={`transform transition-transform ${
+                    activeDropdown === "Admission" ? "rotate-180" : ""
+                  }`}
+                />
+              </button>
+              {activeDropdown === "Admission" && (
+                <div className="ml-4 space-y-2 py-2">
+                  {admissionLinks.map((item) => (
+                    <Link
+                      key={item.name}
+                      to={item.path}
+                      className="block py-2 text-fabrom-dark hover:text-fabrom-primary"
+                      onClick={closeMenu}
+                    >
+                      {item.name}
+                    </Link>
+                  ))}
+                </div>
+              )}
+            </div>
+            <Link to="/diplomes" className="block py-2 border-b border-gray-100" onClick={closeMenu}>
+              Diplômes
+            </Link>
+            <div className="space-y-2">
+              <button
+                onClick={() => toggleDropdown("Ressources")}
+                className="flex items-center justify-between w-full py-2 border-b border-gray-100"
+              >
+                <span>Ressources</span>
+                <ChevronDown
+                  size={16}
+                  className={`transform transition-transform ${
+                    activeDropdown === "Ressources" ? "rotate-180" : ""
+                  }`}
+                />
+              </button>
+              {activeDropdown === "Ressources" && (
+                <div className="ml-4 space-y-2 py-2">
+                  {resourceLinks.map((item) => (
+                    <Link
+                      key={item.name}
+                      to={item.path}
+                      className="block py-2 text-fabrom-dark hover:text-fabrom-primary"
+                      onClick={closeMenu}
+                    >
+                      {item.name}
+                    </Link>
+                  ))}
+                </div>
+              )}
+            </div>
+            <Link to="/actualites" className="block py-2 border-b border-gray-100" onClick={closeMenu}>
+              Actualités
+            </Link>
+            <Link to="/contact" className="block py-2 border-b border-gray-100" onClick={closeMenu}>
+              Contact
+            </Link>
             <div className="flex flex-col space-y-3 pt-3">
               <button className="flex items-center justify-center text-fabrom-dark py-2">
                 <Globe size={18} className="mr-2" />
