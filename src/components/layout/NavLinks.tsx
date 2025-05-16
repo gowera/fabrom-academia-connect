@@ -32,38 +32,41 @@ const NavLinks = ({ aboutLinks, formationLinks, admissionLinks, resourceLinks }:
           </Link>
         </NavigationMenuItem>
         
-        <NavigationMenuItem>
-          <NavigationMenuTrigger>À propos</NavigationMenuTrigger>
-          <NavigationMenuContent>
-            <ul className="grid w-[300px] gap-1 p-2">
-              {aboutLinks.map((item) => (
-                <NavDropdownLink key={item.name} item={item} />
-              ))}
-            </ul>
-          </NavigationMenuContent>
-        </NavigationMenuItem>
-        
-        <NavigationMenuItem>
-          <NavigationMenuTrigger>Formations</NavigationMenuTrigger>
-          <NavigationMenuContent>
-            <ul className="grid w-[300px] gap-1 p-2">
-              {formationLinks.map((item) => (
-                <NavDropdownLink key={item.name} item={item} />
-              ))}
-            </ul>
-          </NavigationMenuContent>
-        </NavigationMenuItem>
-        
-        <NavigationMenuItem>
-          <NavigationMenuTrigger>Admission</NavigationMenuTrigger>
-          <NavigationMenuContent>
-            <ul className="grid w-[300px] gap-1 p-2">
-              {admissionLinks.map((item) => (
-                <NavDropdownLink key={item.name} item={item} />
-              ))}
-            </ul>
-          </NavigationMenuContent>
-        </NavigationMenuItem>
+        {/* Items that will be hidden on desktop but visible on mobile */}
+        <div className="lg:hidden">
+          <NavigationMenuItem>
+            <NavigationMenuTrigger>À propos</NavigationMenuTrigger>
+            <NavigationMenuContent>
+              <ul className="grid w-[300px] gap-1 p-2">
+                {aboutLinks.map((item) => (
+                  <NavDropdownLink key={item.name} item={item} />
+                ))}
+              </ul>
+            </NavigationMenuContent>
+          </NavigationMenuItem>
+          
+          <NavigationMenuItem>
+            <NavigationMenuTrigger>Formations</NavigationMenuTrigger>
+            <NavigationMenuContent>
+              <ul className="grid w-[300px] gap-1 p-2">
+                {formationLinks.map((item) => (
+                  <NavDropdownLink key={item.name} item={item} />
+                ))}
+              </ul>
+            </NavigationMenuContent>
+          </NavigationMenuItem>
+          
+          <NavigationMenuItem>
+            <NavigationMenuTrigger>Admission</NavigationMenuTrigger>
+            <NavigationMenuContent>
+              <ul className="grid w-[300px] gap-1 p-2">
+                {admissionLinks.map((item) => (
+                  <NavDropdownLink key={item.name} item={item} />
+                ))}
+              </ul>
+            </NavigationMenuContent>
+          </NavigationMenuItem>
+        </div>
         
         <NavigationMenuItem>
           <Link to="/diplomes" className="nav-link px-4 py-2 block">
@@ -71,16 +74,18 @@ const NavLinks = ({ aboutLinks, formationLinks, admissionLinks, resourceLinks }:
           </Link>
         </NavigationMenuItem>
         
-        <NavigationMenuItem>
-          <NavigationMenuTrigger>Ressources</NavigationMenuTrigger>
-          <NavigationMenuContent>
-            <ul className="grid w-[300px] gap-1 p-2">
-              {resourceLinks.map((item) => (
-                <NavDropdownLink key={item.name} item={item} />
-              ))}
-            </ul>
-          </NavigationMenuContent>
-        </NavigationMenuItem>
+        <div className="lg:hidden">
+          <NavigationMenuItem>
+            <NavigationMenuTrigger>Ressources</NavigationMenuTrigger>
+            <NavigationMenuContent>
+              <ul className="grid w-[300px] gap-1 p-2">
+                {resourceLinks.map((item) => (
+                  <NavDropdownLink key={item.name} item={item} />
+                ))}
+              </ul>
+            </NavigationMenuContent>
+          </NavigationMenuItem>
+        </div>
         
         <NavigationMenuItem>
           <Link to="/actualites" className="nav-link px-4 py-2 block">
