@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button";
 const Hero = () => {
   return (
     <div className="relative min-h-screen flex items-center bg-gradient-to-br from-fabrom-primary to-blue-900">
-      <div className="absolute inset-0 bg-[url('/placeholder.svg')] opacity-10 bg-cover bg-center"></div>
+      <div className="absolute inset-0 bg-[url('/lovable-uploads/f5043695-ed2a-491c-918f-4d87dd8da74b.png')] opacity-25 bg-cover bg-center"></div>
       <div className="container mx-auto px-4 relative z-10 py-20">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
           <div className="text-white animate-fade-in">
