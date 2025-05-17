@@ -1,4 +1,3 @@
-
 import React from "react";
 import { ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
@@ -13,7 +12,6 @@ const Hero = () => {
           <div className="text-white animate-fade-in">
             <h1 className="mb-4">
               <span className="block text-fabrom-secondary font-normal mb-2">Université Fabrom</span>
-              Formez-vous en ligne et obtenez un diplôme reconnu
             </h1>
             <p className="text-lg md:text-xl text-white/80 mb-8 max-w-2xl">
               Plateforme d'apprentissage en ligne délivrant des diplômes académiques LMD certifiés. Une académie numérique ouverte à toute la francophonie.
