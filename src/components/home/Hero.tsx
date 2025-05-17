@@ -6,25 +6,26 @@ import { Button } from "@/components/ui/button";
 const Hero = () => {
   return (
     <div className="relative min-h-screen flex items-center bg-gradient-to-br from-fabrom-primary to-blue-900">
-      <div className="absolute inset-0 bg-[url('/lovable-uploads/b2a80b56-f1be-4b2b-9a7d-64ac65d3aece.png')] opacity-25 bg-cover bg-center"></div>
+      <div className="absolute inset-0 bg-[url('/lovable-uploads/b2a80b56-f1be-4b2b-9a7d-64ac65d3aece.png')] opacity-20 bg-cover bg-center"></div>
+      <div className="absolute inset-0 bg-black/40"></div>
       <div className="container mx-auto px-4 relative z-10 py-20">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
           <div className="text-white animate-fade-in">
             <h1 className="mb-4">
-              <span className="block text-fabrom-secondary font-normal mb-2">Université Fabrom</span>
+              <span className="block text-fabrom-secondary font-bold text-3xl lg:text-4xl mb-2 drop-shadow-md">Université Fabrom</span>
             </h1>
-            <p className="text-lg md:text-xl text-white/80 mb-8 max-w-2xl">
+            <p className="text-lg md:text-xl text-white mb-8 max-w-2xl font-medium drop-shadow-md">
               Plateforme d'apprentissage en ligne délivrant des diplômes académiques LMD certifiés. Une académie numérique ouverte à toute la francophonie.
             </p>
             <div className="flex flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-4">
               <Link to="/formations">
-                <Button className="btn-secondary flex items-center text-base lg:text-lg h-12 px-6">
+                <Button className="btn-secondary flex items-center text-base lg:text-lg h-12 px-6 shadow-lg">
                   Découvrir nos formations
                   <ArrowRight size={18} className="ml-2" />
                 </Button>
               </Link>
               <Link to="/admission">
-                <Button className="bg-white text-fabrom-primary hover:bg-white/90 flex items-center text-base lg:text-lg h-12 px-6">
+                <Button className="bg-white text-fabrom-primary hover:bg-white/90 flex items-center text-base lg:text-lg h-12 px-6 shadow-lg">
                   S'inscrire maintenant
                 </Button>
               </Link>
@@ -36,8 +37,8 @@ const Hero = () => {
                 <div className="w-10 h-10 bg-gray-500 rounded-full border-2 border-white"></div>
               </div>
               <div className="ml-4">
-                <span className="block text-fabrom-secondary font-semibold">+1000 Étudiants</span>
-                <span className="text-white/80 text-sm">nous font confiance</span>
+                <span className="block text-fabrom-secondary font-semibold drop-shadow-md">+1000 Étudiants</span>
+                <span className="text-white text-sm font-medium drop-shadow-md">nous font confiance</span>
               </div>
             </div>
           </div>
