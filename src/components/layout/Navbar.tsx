@@ -50,6 +50,17 @@ const Navbar = () => {
         toggleDropdown={toggleDropdown}
         closeMenu={closeMenu}
       />
+      
+      {/* Add custom CSS for yellow text before scrolling */}
+      <style jsx="true">{`
+        nav:not(.bg-white) .nav-link {
+          color: #fef08a !important; /* Tailwind yellow-200 */
+        }
+        
+        nav:not(.bg-white) .text-fabrom-dark {
+          color: #fef08a !important;
+        }
+      `}</style>
     </nav>
   );
 };
