@@ -51,14 +51,22 @@ const Navbar = () => {
         closeMenu={closeMenu}
       />
       
-      {/* Add custom CSS for yellow text before scrolling */}
+      {/* Add custom CSS for text colors based on background */}
       <style>{`
         nav:not(.bg-white) .nav-link {
-          color: #fef08a !important; /* Tailwind yellow-200 */
+          color: #fef08a !important; /* Tailwind yellow-200 - before scrolling */
         }
         
         nav:not(.bg-white) .text-fabrom-dark {
           color: #fef08a !important;
+        }
+        
+        nav.bg-white .nav-link {
+          color: #3b82f6 !important; /* Tailwind blue-500 - after scrolling */
+        }
+        
+        nav.bg-white .text-fabrom-dark {
+          color: #3b82f6 !important;
         }
       `}</style>
     </nav>
