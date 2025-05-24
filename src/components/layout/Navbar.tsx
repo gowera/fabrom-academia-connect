@@ -52,7 +52,7 @@ const Navbar = () => {
       />
       
       {/* Add custom CSS for yellow text before scrolling */}
-      <style jsx="true">{`
+      <style>{`
         nav:not(.bg-white) .nav-link {
           color: #fef08a !important; /* Tailwind yellow-200 */
         }
