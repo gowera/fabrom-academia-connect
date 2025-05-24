@@ -1,3 +1,4 @@
+
 import React from "react";
 import { ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
@@ -5,7 +6,7 @@ import { Button } from "@/components/ui/button";
 
 const Hero = () => {
   return (
-    <div className="relative min-h-screen flex items-center bg-gradient-to-br from-fabrom-primary to-blue-900">
+    <div className="relative min-h-screen flex items-center bg-gradient-to-br from-fabrom-primary to-blue-900 overflow-hidden">
       <div className="absolute inset-0 bg-[url('/lovable-uploads/b2a80b56-f1be-4b2b-9a7d-64ac65d3aece.png')] opacity-20 bg-cover bg-center"></div>
       <div className="absolute inset-0 bg-black/40"></div>
       <div className="container mx-auto px-4 relative z-10 py-20">
@@ -19,22 +20,22 @@ const Hero = () => {
             </p>
             <div className="flex flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-4">
               <Link to="/formations">
-                <Button className="btn-secondary flex items-center text-base lg:text-lg h-12 px-6 shadow-lg">
+                <Button className="btn-secondary flex items-center text-base lg:text-lg h-12 px-6 shadow-lg w-full sm:w-auto">
                   Découvrir nos formations
                   <ArrowRight size={18} className="ml-2" />
                 </Button>
               </Link>
               <Link to="/admission">
-                <Button className="bg-white text-fabrom-primary hover:bg-white/90 flex items-center text-base lg:text-lg h-12 px-6 shadow-lg">
+                <Button className="bg-white text-fabrom-primary hover:bg-white/90 flex items-center text-base lg:text-lg h-12 px-6 shadow-lg w-full sm:w-auto">
                   S'inscrire maintenant
                 </Button>
               </Link>
             </div>
             <div className="flex items-center mt-10">
               <div className="flex -space-x-2">
-                <div className="w-10 h-10 bg-gray-300 rounded-full border-2 border-white"></div>
-                <div className="w-10 h-10 bg-gray-400 rounded-full border-2 border-white"></div>
-                <div className="w-10 h-10 bg-gray-500 rounded-full border-2 border-white"></div>
+                <div className="w-10 h-10 bg-gray-300 rounded-full border-2 border-white flex-shrink-0"></div>
+                <div className="w-10 h-10 bg-gray-400 rounded-full border-2 border-white flex-shrink-0"></div>
+                <div className="w-10 h-10 bg-gray-500 rounded-full border-2 border-white flex-shrink-0"></div>
               </div>
               <div className="ml-4">
                 <span className="block text-fabrom-secondary font-semibold drop-shadow-md">+1000 Étudiants</span>
@@ -42,10 +43,10 @@ const Hero = () => {
               </div>
             </div>
           </div>
-          <div className="hidden lg:flex justify-center">
+          <div className="hidden lg:flex justify-center overflow-hidden">
             <div className="relative">
               <div className="w-96 h-96 bg-fabrom-secondary/20 rounded-full absolute inset-0 blur-2xl"></div>
-              <div className="bg-white p-5 rounded-lg shadow-xl relative z-10 rotate-3">
+              <div className="bg-white p-5 rounded-lg shadow-xl relative z-10 rotate-3 max-w-full">
                 <div className="bg-gray-100 rounded-md p-2 mb-3">
                   <div className="flex items-center">
                     <div className="w-3 h-3 bg-red-500 rounded-full mr-2"></div>
@@ -71,9 +72,9 @@ const Hero = () => {
                   </div>
                 </div>
               </div>
-              <div className="bg-white p-5 rounded-lg shadow-xl absolute -bottom-12 -right-12 rotate-[-6deg]">
+              <div className="bg-white p-5 rounded-lg shadow-xl absolute -bottom-12 -right-12 rotate-[-6deg] max-w-xs">
                 <div className="flex items-center mb-3">
-                  <div className="w-10 h-10 bg-gray-200 rounded-full mr-3"></div>
+                  <div className="w-10 h-10 bg-gray-200 rounded-full mr-3 flex-shrink-0"></div>
                   <div>
                     <div className="h-4 bg-gray-100 rounded w-32 mb-1"></div>
                     <div className="h-3 bg-gray-100 rounded w-20"></div>

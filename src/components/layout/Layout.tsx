@@ -13,9 +13,9 @@ const Layout = ({ children }: LayoutProps) => {
   const isHomePage = location.pathname === "/";
 
   return (
-    <div className="flex flex-col min-h-screen">
+    <div className="flex flex-col min-h-screen overflow-x-hidden">
       <Navbar />
-      <main className={`flex-grow ${isHomePage ? "" : "pt-20"}`}>{children}</main>
+      <main className={`flex-grow overflow-x-hidden ${isHomePage ? "" : "pt-20"}`}>{children}</main>
       <Footer />
     </div>
   );

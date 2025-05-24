@@ -17,24 +17,24 @@ const Footer = () => {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="bg-fabrom-primary text-white">
+    <footer className="bg-fabrom-primary text-white overflow-x-hidden">
       <div className="container mx-auto px-4 py-12">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
           {/* Logo et présentation */}
-          <div>
+          <div className="max-w-full">
             <Link to="/" className="flex items-center space-x-2 mb-4">
-              <div className="bg-white text-fabrom-primary p-2 rounded-lg">
+              <div className="bg-white text-fabrom-primary p-2 rounded-lg flex-shrink-0">
                 <span className="font-bold text-lg">UF</span>
               </div>
-              <div>
+              <div className="overflow-hidden">
                 <span className="font-montserrat font-bold text-white text-xl">Université</span>
                 <span className="font-montserrat font-bold text-fabrom-secondary text-xl ml-2">Fabrom</span>
               </div>
             </Link>
-            <p className="text-gray-300 mb-4">
+            <p className="text-gray-300 mb-4 break-words">
               L'Université Fabrom est une plateforme d'apprentissage en ligne offrant des formations académiques certifiées suivant le système LMD.
             </p>
-            <div className="flex space-x-4">
+            <div className="flex space-x-4 flex-wrap">
               <a href="#" className="text-gray-300 hover:text-fabrom-secondary" aria-label="Facebook">
                 <Facebook size={20} />
               </a>
@@ -54,36 +54,36 @@ const Footer = () => {
           </div>
 
           {/* Liens rapides */}
-          <div>
+          <div className="max-w-full">
             <h3 className="text-xl font-montserrat font-semibold mb-4 text-white">Liens rapides</h3>
             <ul className="space-y-2">
               <li>
-                <Link to="/a-propos" className="text-gray-300 hover:text-fabrom-secondary flex items-center">
-                  <ArrowRight size={14} className="mr-2" />
+                <Link to="/a-propos" className="text-gray-300 hover:text-fabrom-secondary flex items-center break-words">
+                  <ArrowRight size={14} className="mr-2 flex-shrink-0" />
                   À propos
                 </Link>
               </li>
               <li>
-                <Link to="/formations" className="text-gray-300 hover:text-fabrom-secondary flex items-center">
-                  <ArrowRight size={14} className="mr-2" />
+                <Link to="/formations" className="text-gray-300 hover:text-fabrom-secondary flex items-center break-words">
+                  <ArrowRight size={14} className="mr-2 flex-shrink-0" />
                   Offres de formation
                 </Link>
               </li>
               <li>
-                <Link to="/admission" className="text-gray-300 hover:text-fabrom-secondary flex items-center">
-                  <ArrowRight size={14} className="mr-2" />
+                <Link to="/admission" className="text-gray-300 hover:text-fabrom-secondary flex items-center break-words">
+                  <ArrowRight size={14} className="mr-2 flex-shrink-0" />
                   Admission & Inscriptions
                 </Link>
               </li>
               <li>
-                <Link to="/diplomes" className="text-gray-300 hover:text-fabrom-secondary flex items-center">
-                  <ArrowRight size={14} className="mr-2" />
+                <Link to="/diplomes" className="text-gray-300 hover:text-fabrom-secondary flex items-center break-words">
+                  <ArrowRight size={14} className="mr-2 flex-shrink-0" />
                   Diplômes & Certifications
                 </Link>
               </li>
               <li>
-                <Link to="/actualites" className="text-gray-300 hover:text-fabrom-secondary flex items-center">
-                  <ArrowRight size={14} className="mr-2" />
+                <Link to="/actualites" className="text-gray-300 hover:text-fabrom-secondary flex items-center break-words">
+                  <ArrowRight size={14} className="mr-2 flex-shrink-0" />
                   Actualités & Blog
                 </Link>
               </li>
@@ -91,30 +91,30 @@ const Footer = () => {
           </div>
 
           {/* Nos formations */}
-          <div>
+          <div className="max-w-full">
             <h3 className="text-xl font-montserrat font-semibold mb-4 text-white">Nos formations</h3>
             <ul className="space-y-2">
               <li>
-                <Link to="/formations/licences" className="text-gray-300 hover:text-fabrom-secondary flex items-center">
-                  <ArrowRight size={14} className="mr-2" />
+                <Link to="/formations/licences" className="text-gray-300 hover:text-fabrom-secondary flex items-center break-words">
+                  <ArrowRight size={14} className="mr-2 flex-shrink-0" />
                   Licences
                 </Link>
               </li>
               <li>
-                <Link to="/formations/masters" className="text-gray-300 hover:text-fabrom-secondary flex items-center">
-                  <ArrowRight size={14} className="mr-2" />
+                <Link to="/formations/masters" className="text-gray-300 hover:text-fabrom-secondary flex items-center break-words">
+                  <ArrowRight size={14} className="mr-2 flex-shrink-0" />
                   Masters
                 </Link>
               </li>
               <li>
-                <Link to="/formations/doctorats" className="text-gray-300 hover:text-fabrom-secondary flex items-center">
-                  <ArrowRight size={14} className="mr-2" />
+                <Link to="/formations/doctorats" className="text-gray-300 hover:text-fabrom-secondary flex items-center break-words">
+                  <ArrowRight size={14} className="mr-2 flex-shrink-0" />
                   Doctorats
                 </Link>
               </li>
               <li>
-                <Link to="/formations/certifications" className="text-gray-300 hover:text-fabrom-secondary flex items-center">
-                  <ArrowRight size={14} className="mr-2" />
+                <Link to="/formations/certifications" className="text-gray-300 hover:text-fabrom-secondary flex items-center break-words">
+                  <ArrowRight size={14} className="mr-2 flex-shrink-0" />
                   Certifications Professionnelles
                 </Link>
               </li>
@@ -122,18 +122,18 @@ const Footer = () => {
           </div>
 
           {/* Contact */}
-          <div>
+          <div className="max-w-full">
             <h3 className="text-xl font-montserrat font-semibold mb-4 text-white">Contact</h3>
             <ul className="space-y-3">
               <li className="flex">
                 <MapPin size={20} className="mr-3 text-fabrom-secondary flex-shrink-0" />
-                <span className="text-gray-300">
+                <span className="text-gray-300 break-words">
                   Avenue du Lac, Quartier Himbi, Goma, République Démocratique du Congo
                 </span>
               </li>
               <li className="flex">
                 <Mail size={20} className="mr-3 text-fabrom-secondary flex-shrink-0" />
-                <a href="mailto:contact@universitefabrom.com" className="text-gray-300 hover:text-fabrom-secondary">
+                <a href="mailto:contact@universitefabrom.com" className="text-gray-300 hover:text-fabrom-secondary break-all">
                   contact@universitefabrom.com
                 </a>
               </li>
