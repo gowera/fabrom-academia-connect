@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Checkbox } from "@/components/ui/checkbox";
-import { signInWithEmailAndPassword, createUserWithEmailAndPassword } from "firebase/auth";
+import { signInWithEmailAndPassword } from "firebase/auth";
 import { auth } from "@/lib/firebase";
 import { useToast } from "@/hooks/use-toast";
 
@@ -15,7 +15,6 @@ const StudentLoginPage = () => {
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [rememberMe, setRememberMe] = useState(false);
-  const [isSignUp, setIsSignUp] = useState(false);
   const [loading, setLoading] = useState(false);
   const navigate = useNavigate();
   const { toast } = useToast();
@@ -25,24 +24,16 @@ const StudentLoginPage = () => {
     setLoading(true);
 
     try {
-      if (isSignUp) {
-        await createUserWithEmailAndPassword(auth, email, password);
-        toast({
-          title: "Compte créé avec succès",
-          description: "Vous pouvez maintenant vous connecter",
-        });
-      } else {
-        await signInWithEmailAndPassword(auth, email, password);
-        toast({
-          title: "Connexion réussie",
-          description: "Bienvenue dans votre espace étudiant",
-        });
-      }
+      await signInWithEmailAndPassword(auth, email, password);
+      toast({
+        title: "Connexion réussie",
+        description: "Bienvenue dans votre espace étudiant",
+      });
       navigate("/espace-etudiant/tableau-de-bord");
     } catch (error: any) {
       toast({
         title: "Erreur",
-        description: error.message,
+        description: "Email ou mot de passe incorrect",
         variant: "destructive",
       });
     } finally {
@@ -73,13 +64,10 @@ const StudentLoginPage = () => {
             </div>
           </Link>
           <h1 className="text-2xl font-montserrat font-bold text-fabrom-primary mb-2">
-            {isSignUp ? "Créer un compte" : "Espace Étudiant"}
+            Espace Étudiant
           </h1>
           <p className="text-fabrom-dark/70">
-            {isSignUp 
-              ? "Créez votre compte pour accéder à vos cours"
-              : "Connectez-vous pour accéder à vos cours et ressources"
-            }
+            Connectez-vous pour accéder à vos cours et ressources
           </p>
         </div>
 
@@ -129,46 +117,44 @@ const StudentLoginPage = () => {
               </div>
             </div>
 
-            {!isSignUp && (
-              <div className="flex items-center justify-between">
-                <div className="flex items-center space-x-2">
-                  <Checkbox
-                    id="remember"
-                    checked={rememberMe}
-                    onCheckedChange={(checked) => setRememberMe(checked === true)}
-                    className="border-gray-300"
-                  />
-                  <Label htmlFor="remember" className="text-sm text-fabrom-dark/70">
-                    Se souvenir de moi
-                  </Label>
-                </div>
-                <Link
-                  to="/mot-de-passe-oublie"
-                  className="text-sm text-fabrom-secondary hover:text-fabrom-secondary/80 transition-colors"
-                >
-                  Mot de passe oublié ?
-                </Link>
+            <div className="flex items-center justify-between">
+              <div className="flex items-center space-x-2">
+                <Checkbox
+                  id="remember"
+                  checked={rememberMe}
+                  onCheckedChange={(checked) => setRememberMe(checked === true)}
+                  className="border-gray-300"
+                />
+                <Label htmlFor="remember" className="text-sm text-fabrom-dark/70">
+                  Se souvenir de moi
+                </Label>
               </div>
-            )}
+              <Link
+                to="/mot-de-passe-oublie"
+                className="text-sm text-fabrom-secondary hover:text-fabrom-secondary/80 transition-colors"
+              >
+                Mot de passe oublié ?
+              </Link>
+            </div>
 
             <Button
               type="submit"
               disabled={loading}
               className="w-full h-12 bg-fabrom-primary hover:bg-fabrom-primary/90 text-white font-medium rounded-lg transition-all transform hover:scale-[1.02]"
             >
-              {loading ? "Chargement..." : (isSignUp ? "Créer le compte" : "Se connecter")}
+              {loading ? "Chargement..." : "Se connecter"}
             </Button>
           </form>
 
           <div className="mt-6 text-center">
             <p className="text-sm text-fabrom-dark/70">
-              {isSignUp ? "Déjà un compte ?" : "Pas encore inscrit ?"}{" "}
-              <button
-                onClick={() => setIsSignUp(!isSignUp)}
+              Pas encore inscrit ?{" "}
+              <Link
+                to="/espace-etudiant/inscription"
                 className="text-fabrom-secondary hover:text-fabrom-secondary/80 font-medium transition-colors"
               >
-                {isSignUp ? "Se connecter" : "Créer un compte"}
-              </button>
+                Créer un compte
+              </Link>
             </p>
           </div>
         </div>
