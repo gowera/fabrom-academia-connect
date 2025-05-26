@@ -1,4 +1,3 @@
-
 import React from "react";
 import { Link } from "react-router-dom";
 import { 
@@ -23,8 +22,12 @@ const Footer = () => {
           {/* Logo et présentation */}
           <div className="max-w-full">
             <Link to="/" className="flex items-center space-x-2 mb-4">
-              <div className="bg-white text-fabrom-primary p-2 rounded-lg flex-shrink-0">
-                <span className="font-bold text-lg">UF</span>
+              <div className="w-10 h-10 flex items-center justify-center">
+                <img 
+                  src="/lovable-uploads/6b3e6288-33ec-4697-b3d8-52ba8d2ab6ce.png" 
+                  alt="Université Fabrom" 
+                  className="w-8 h-8 object-contain"
+                />
               </div>
               <div className="overflow-hidden">
                 <span className="font-montserrat font-bold text-white text-xl">Université</span>

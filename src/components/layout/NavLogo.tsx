@@ -11,8 +11,12 @@ const NavLogo = ({ onClick }: NavLogoProps) => {
   return (
     <div className="flex items-center">
       <Link to="/" className="flex items-center space-x-2" onClick={onClick}>
-        <div className="bg-fabrom-primary text-white p-2 rounded-lg">
-          <span className="font-bold text-lg">UF</span>
+        <div className="w-10 h-10 flex items-center justify-center">
+          <img 
+            src="/lovable-uploads/2f9987e8-3b8c-4d64-8487-4c7917661aca.png" 
+            alt="Université Fabrom" 
+            className="w-8 h-8 object-contain"
+          />
         </div>
         <div>
           <span className="font-montserrat font-bold text-fabrom-primary text-xl">Université</span>

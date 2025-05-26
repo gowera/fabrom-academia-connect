@@ -72,8 +72,12 @@ const StudentLayout = ({ children, activeTab, onTabChange }: StudentLayoutProps)
       <header className="lg:hidden bg-white shadow-sm border-b border-gray-200 p-4 sticky top-0 z-50">
         <div className="flex items-center justify-between">
           <Link to="/" className="flex items-center space-x-2">
-            <div className="bg-fabrom-primary text-white p-1.5 rounded">
-              <BookOpen size={16} />
+            <div className="w-8 h-8 flex items-center justify-center">
+              <img 
+                src="/lovable-uploads/2f9987e8-3b8c-4d64-8487-4c7917661aca.png" 
+                alt="Université Fabrom" 
+                className="w-6 h-6 object-contain"
+              />
             </div>
             <div>
               <span className="font-montserrat font-bold text-fabrom-primary text-sm">
@@ -114,8 +118,12 @@ const StudentLayout = ({ children, activeTab, onTabChange }: StudentLayoutProps)
           {/* Logo desktop */}
           <div className="hidden lg:block p-6 border-b border-gray-200">
             <Link to="/" className="flex items-center space-x-2">
-              <div className="bg-fabrom-primary text-white p-2 rounded-lg">
-                <BookOpen size={20} />
+              <div className="w-10 h-10 flex items-center justify-center">
+                <img 
+                  src="/lovable-uploads/2f9987e8-3b8c-4d64-8487-4c7917661aca.png" 
+                  alt="Université Fabrom" 
+                  className="w-8 h-8 object-contain"
+                />
               </div>
               <div>
                 <span className="font-montserrat font-bold text-fabrom-primary text-lg">

@@ -1,7 +1,7 @@
 
 import React, { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { Eye, EyeOff, User, Lock, BookOpen } from "lucide-react";
+import { Eye, EyeOff, User, Lock } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -56,8 +56,12 @@ const StudentLoginPage = () => {
         {/* Logo et titre */}
         <div className="text-center mb-8">
           <Link to="/" className="inline-flex items-center space-x-2 mb-6">
-            <div className="bg-fabrom-primary text-white p-2 rounded-lg">
-              <BookOpen size={24} />
+            <div className="w-12 h-12 flex items-center justify-center">
+              <img 
+                src="/lovable-uploads/2f9987e8-3b8c-4d64-8487-4c7917661aca.png" 
+                alt="Université Fabrom" 
+                className="w-10 h-10 object-contain"
+              />
             </div>
             <div>
               <span className="font-montserrat font-bold text-fabrom-primary text-xl">
