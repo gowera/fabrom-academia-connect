@@ -8,6 +8,7 @@ import Index from "./pages/Index";
 import FormationsPage from "./pages/FormationsPage";
 import FormationDetailPage from "./pages/FormationDetailPage";
 import StudentDashboardPage from "./pages/StudentDashboardPage";
+import StudentLoginPage from "./pages/StudentLoginPage";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -22,6 +23,7 @@ const App = () => (
           <Route path="/" element={<Index />} />
           <Route path="/formations" element={<FormationsPage />} />
           <Route path="/formations/:level/:id" element={<FormationDetailPage />} />
+          <Route path="/espace-etudiant/connexion" element={<StudentLoginPage />} />
           <Route path="/espace-etudiant/tableau-de-bord" element={<StudentDashboardPage />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
