@@ -16,7 +16,11 @@ import {
 import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
 
-const Dashboard = () => {
+interface DashboardProps {
+  studentName: string;
+}
+
+const Dashboard = ({ studentName }: DashboardProps) => {
   const studentStats = {
     coursesInProgress: 4,
     completedAssignments: 12,
@@ -81,7 +85,7 @@ const Dashboard = () => {
       <div className="bg-gradient-to-r from-fabrom-primary to-fabrom-accent text-white rounded-2xl p-6 relative overflow-hidden">
         <div className="relative z-10">
           <h2 className="text-2xl font-montserrat font-bold mb-2">
-            Bonjour Marie ! 👋
+            Bonjour {studentName} ! 👋
           </h2>
           <p className="text-white/90 mb-4">
             Vous avez 2 cours à suivre aujourd'hui. Continuez votre excellent travail !

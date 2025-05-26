@@ -21,7 +21,7 @@ const CallToAction = () => {
                 Explorer nos formations
               </Button>
             </Link>
-            <Link to="/admission">
+            <Link to="/espace-etudiant/inscription">
               <Button className="btn-secondary md:text-lg h-12 px-6 flex items-center">
                 S'inscrire maintenant
                 <ArrowRight size={18} className="ml-2" />

@@ -3,14 +3,19 @@ import React, { useState } from "react";
 import StudentLayout from "@/components/student/StudentLayout";
 import Dashboard from "@/components/student/Dashboard";
 import ProtectedRoute from "@/components/auth/ProtectedRoute";
+import { useAuth } from "@/contexts/AuthContext";
 
 const StudentDashboardPage = () => {
   const [activeTab, setActiveTab] = useState("dashboard");
+  const { user } = useAuth();
+
+  // Extraire le nom de l'utilisateur à partir de displayName ou email
+  const studentName = user?.displayName || user?.email?.split('@')[0] || "Étudiant";
 
   const renderContent = () => {
     switch (activeTab) {
       case "dashboard":
-        return <Dashboard />;
+        return <Dashboard studentName={studentName} />;
       case "courses":
         return (
           <div className="bg-white rounded-xl p-6 shadow-sm">
@@ -75,7 +80,7 @@ const StudentDashboardPage = () => {
           </div>
         );
       default:
-        return <Dashboard />;
+        return <Dashboard studentName={studentName} />;
     }
   };
 
