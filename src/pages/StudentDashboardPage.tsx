@@ -2,6 +2,7 @@
 import React, { useState } from "react";
 import StudentLayout from "@/components/student/StudentLayout";
 import Dashboard from "@/components/student/Dashboard";
+import ProtectedRoute from "@/components/auth/ProtectedRoute";
 
 const StudentDashboardPage = () => {
   const [activeTab, setActiveTab] = useState("dashboard");
@@ -79,9 +80,11 @@ const StudentDashboardPage = () => {
   };
 
   return (
-    <StudentLayout activeTab={activeTab} onTabChange={setActiveTab}>
-      {renderContent()}
-    </StudentLayout>
+    <ProtectedRoute>
+      <StudentLayout activeTab={activeTab} onTabChange={setActiveTab}>
+        {renderContent()}
+      </StudentLayout>
+    </ProtectedRoute>
   );
 };
 

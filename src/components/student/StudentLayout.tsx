@@ -1,6 +1,5 @@
-
 import React, { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import {
   Home,
   BookOpen,
@@ -19,6 +18,8 @@ import {
   X,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { useAuth } from "@/contexts/AuthContext";
+import { useToast } from "@/hooks/use-toast";
 
 interface StudentLayoutProps {
   children: React.ReactNode;
@@ -28,8 +29,30 @@ interface StudentLayoutProps {
 
 const StudentLayout = ({ children, activeTab, onTabChange }: StudentLayoutProps) => {
   const [sidebarOpen, setSidebarOpen] = useState(false);
-  const studentName = "Marie Kayembe";
+  const { user, logout } = useAuth();
+  const navigate = useNavigate();
+  const { toast } = useToast();
   const unreadNotifications = 3;
+
+  const handleLogout = async () => {
+    try {
+      await logout();
+      toast({
+        title: "Déconnexion réussie",
+        description: "À bientôt !",
+      });
+      navigate("/");
+    } catch (error) {
+      toast({
+        title: "Erreur",
+        description: "Impossible de se déconnecter",
+        variant: "destructive",
+      });
+    }
+  };
+
+  const studentName = user?.displayName || user?.email?.split('@')[0] || "Étudiant";
+  const studentInitials = studentName.split(' ').map(n => n[0]).join('').toUpperCase().slice(0, 2);
 
   const navigationItems = [
     { id: "dashboard", label: "Tableau de bord", icon: Home },
@@ -109,7 +132,7 @@ const StudentLayout = ({ children, activeTab, onTabChange }: StudentLayoutProps)
           <div className="p-6 border-b border-gray-200">
             <div className="flex items-center space-x-3">
               <div className="w-10 h-10 bg-fabrom-primary rounded-full flex items-center justify-center text-white font-medium">
-                MK
+                {studentInitials}
               </div>
               <div>
                 <div className="font-medium text-fabrom-dark">{studentName}</div>
@@ -154,13 +177,13 @@ const StudentLayout = ({ children, activeTab, onTabChange }: StudentLayoutProps)
                 <Settings size={18} />
                 <span>Paramètres</span>
               </button>
-              <Link
-                to="/"
+              <button
+                onClick={handleLogout}
                 className="w-full flex items-center space-x-3 px-3 py-2 rounded-lg text-fabrom-dark hover:bg-fabrom-light hover:text-red-600 transition-colors"
               >
                 <LogOut size={18} />
                 <span>Déconnexion</span>
-              </Link>
+              </button>
             </div>
           </div>
         </aside>
@@ -208,7 +231,7 @@ const StudentLayout = ({ children, activeTab, onTabChange }: StudentLayoutProps)
                 
                 <div className="flex items-center space-x-2">
                   <div className="w-8 h-8 bg-fabrom-primary rounded-full flex items-center justify-center text-white font-medium text-sm">
-                    MK
+                    {studentInitials}
                   </div>
                   <span className="text-sm font-medium text-fabrom-dark">
                     {studentName}
