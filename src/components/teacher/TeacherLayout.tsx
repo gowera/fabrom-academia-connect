@@ -26,7 +26,7 @@ const TeacherLayout = ({ children, activeTab, onTabChange }: TeacherLayoutProps)
       {/* Mobile Sidebar */}
       <Sheet>
         <SheetTrigger asChild>
-          <Button variant="ghost" size="icon" className="lg:hidden fixed top-4 left-4 z-50 bg-slate-800">
+          <Button variant="ghost" size="icon" className="lg:hidden fixed top-4 left-4 z-50 bg-slate-800 text-white hover:bg-slate-700">
             <Menu size={20} />
           </Button>
         </SheetTrigger>
@@ -55,22 +55,27 @@ const TeacherLayout = ({ children, activeTab, onTabChange }: TeacherLayoutProps)
           {/* Mobile Chat toggle */}
           <Button
             onClick={() => setIsChatOpen(!isChatOpen)}
-            className="xl:hidden fixed bottom-4 right-4 z-50 bg-fabrom-primary hover:bg-fabrom-primary/90"
+            className="xl:hidden fixed bottom-4 right-4 z-50 bg-fabrom-primary hover:bg-fabrom-primary/90 rounded-full w-12 h-12"
           >
-            Chat
+            💬
           </Button>
           
           {/* Mobile Chat panel */}
           {isChatOpen && (
-            <div className="xl:hidden fixed inset-y-0 right-0 w-80 bg-slate-800 border-l border-slate-700 z-40">
-              <TeacherChat />
-              <Button
-                onClick={() => setIsChatOpen(false)}
-                variant="ghost"
-                className="absolute top-4 right-4"
-              >
-                ×
-              </Button>
+            <div className="xl:hidden fixed inset-0 bg-slate-800 z-40 flex flex-col">
+              <div className="flex items-center justify-between p-4 border-b border-slate-700">
+                <h3 className="text-lg font-semibold text-white">Discussion</h3>
+                <Button
+                  onClick={() => setIsChatOpen(false)}
+                  variant="ghost"
+                  className="text-white hover:bg-slate-700"
+                >
+                  ✕
+                </Button>
+              </div>
+              <div className="flex-1">
+                <TeacherChat />
+              </div>
             </div>
           )}
         </div>

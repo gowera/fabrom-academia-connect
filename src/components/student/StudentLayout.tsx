@@ -3,8 +3,11 @@ import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "@/contexts/AuthContext";
 import { useToast } from "@/hooks/use-toast";
+import { MessageCircle, X } from "lucide-react";
+import { Button } from "@/components/ui/button";
 import StudentHeader from "./StudentHeader";
 import StudentSidebar from "./StudentSidebar";
+import StudentChat from "./StudentChat";
 
 interface StudentLayoutProps {
   children: React.ReactNode;
@@ -14,6 +17,7 @@ interface StudentLayoutProps {
 
 const StudentLayout = ({ children, activeTab, onTabChange }: StudentLayoutProps) => {
   const [sidebarOpen, setSidebarOpen] = useState(false);
+  const [chatOpen, setChatOpen] = useState(false);
   const { user, logout } = useAuth();
   const navigate = useNavigate();
   const { toast } = useToast();
@@ -63,7 +67,7 @@ const StudentLayout = ({ children, activeTab, onTabChange }: StudentLayoutProps)
           handleLogout={handleLogout}
         />
 
-        {/* Overlay mobile */}
+        {/* Overlay mobile pour sidebar */}
         {sidebarOpen && (
           <div
             className="lg:hidden fixed inset-0 bg-black bg-opacity-50 z-30"
@@ -72,7 +76,7 @@ const StudentLayout = ({ children, activeTab, onTabChange }: StudentLayoutProps)
         )}
 
         {/* Contenu principal */}
-        <main className="flex-1 min-h-screen">
+        <main className="flex-1 min-h-screen flex flex-col">
           {/* Header desktop */}
           <StudentHeader
             sidebarOpen={sidebarOpen}
@@ -83,11 +87,54 @@ const StudentLayout = ({ children, activeTab, onTabChange }: StudentLayoutProps)
             isMobile={false}
           />
 
-          {/* Contenu */}
-          <div className="p-4 lg:p-6">
-            {children}
+          {/* Contenu avec chat */}
+          <div className="flex-1 flex overflow-hidden">
+            {/* Contenu principal */}
+            <div className="flex-1 p-4 lg:p-6 overflow-y-auto">
+              {children}
+            </div>
+
+            {/* Desktop Chat panel */}
+            <div className="hidden xl:block">
+              <StudentChat />
+            </div>
           </div>
         </main>
+
+        {/* Mobile Chat toggle */}
+        <Button
+          onClick={() => setChatOpen(!chatOpen)}
+          className="xl:hidden fixed bottom-4 right-4 z-50 bg-fabrom-primary hover:bg-fabrom-primary/90 rounded-full w-12 h-12 shadow-lg"
+        >
+          <MessageCircle size={20} />
+        </Button>
+
+        {/* Mobile Chat panel */}
+        {chatOpen && (
+          <div className="xl:hidden fixed inset-0 bg-white z-40 flex flex-col">
+            <div className="flex items-center justify-between p-4 border-b border-gray-200 bg-fabrom-primary">
+              <h3 className="text-lg font-semibold text-white">Chat avec l'enseignant</h3>
+              <Button
+                onClick={() => setChatOpen(false)}
+                variant="ghost"
+                className="text-white hover:bg-white/20"
+              >
+                <X size={20} />
+              </Button>
+            </div>
+            <div className="flex-1">
+              <StudentChat />
+            </div>
+          </div>
+        )}
+
+        {/* Overlay mobile pour chat */}
+        {chatOpen && (
+          <div
+            className="xl:hidden fixed inset-0 bg-black bg-opacity-50 z-30"
+            onClick={() => setChatOpen(false)}
+          />
+        )}
       </div>
     </div>
   );
