@@ -23,41 +23,40 @@ const StudentHeader = ({
 }: StudentHeaderProps) => {
   if (isMobile) {
     return (
-      <header className="lg:hidden bg-white shadow-sm border-b border-gray-200 p-4 sticky top-0 z-50">
+      <header className="lg:hidden bg-white shadow-sm border-b border-gray-200 p-3 sticky top-0 z-50">
         <div className="flex items-center justify-between">
           <Link to="/" className="flex items-center space-x-2">
-            <div className="w-8 h-8 flex items-center justify-center">
+            <div className="w-8 h-8 flex items-center justify-center border border-fabrom-primary/20 rounded-md">
               <img 
                 src="/lovable-uploads/2f9987e8-3b8c-4d64-8487-4c7917661aca.png" 
                 alt="Université Fabrom" 
                 className="w-6 h-6 object-contain"
               />
             </div>
-            <div>
-              <span className="font-montserrat font-bold text-fabrom-primary text-sm">
-                Université
-              </span>
-              <span className="font-montserrat font-bold text-fabrom-secondary text-sm ml-1">
-                Fabrom
-              </span>
+            <div className="flex flex-col">
+              <div className="flex items-center">
+                <span className="font-montserrat font-bold text-fabrom-primary text-sm">Espace</span>
+                <span className="font-montserrat font-bold text-fabrom-secondary text-sm ml-1">Étudiant</span>
+              </div>
             </div>
           </Link>
           
-          <div className="flex items-center space-x-3">
-            <Button variant="ghost" size="sm" className="relative">
-              <Bell size={18} />
+          <div className="flex items-center space-x-2">
+            <Button variant="ghost" size="icon" className="relative h-8 w-8">
+              <Bell size={16} />
               {unreadNotifications > 0 && (
-                <span className="absolute -top-1 -right-1 bg-fabrom-secondary text-white text-xs w-5 h-5 flex items-center justify-center rounded-full">
+                <span className="absolute -top-1 -right-1 bg-fabrom-secondary text-white text-xs w-4 h-4 flex items-center justify-center rounded-full">
                   {unreadNotifications}
                 </span>
               )}
             </Button>
             <Button
               variant="ghost"
-              size="sm"
+              size="icon"
               onClick={() => setSidebarOpen(!sidebarOpen)}
+              className="h-8 w-8"
             >
-              {sidebarOpen ? <X size={18} /> : <Menu size={18} />}
+              {sidebarOpen ? <X size={16} /> : <Menu size={16} />}
             </Button>
           </div>
         </div>

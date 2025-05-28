@@ -90,7 +90,7 @@ const StudentLayout = ({ children, activeTab, onTabChange }: StudentLayoutProps)
           {/* Contenu avec chat */}
           <div className="flex-1 flex overflow-hidden">
             {/* Contenu principal */}
-            <div className="flex-1 p-4 lg:p-6 overflow-y-auto">
+            <div className="flex-1 p-3 sm:p-4 lg:p-6 overflow-y-auto">
               {children}
             </div>
 
@@ -101,13 +101,15 @@ const StudentLayout = ({ children, activeTab, onTabChange }: StudentLayoutProps)
           </div>
         </main>
 
-        {/* Mobile Chat toggle */}
-        <Button
-          onClick={() => setChatOpen(!chatOpen)}
-          className="xl:hidden fixed bottom-4 right-4 z-50 bg-fabrom-primary hover:bg-fabrom-primary/90 rounded-full w-12 h-12 shadow-lg"
-        >
-          <MessageCircle size={20} />
-        </Button>
+        {/* Mobile Chat toggle - caché quand chat ouvert */}
+        {!chatOpen && (
+          <Button
+            onClick={() => setChatOpen(true)}
+            className="xl:hidden fixed bottom-4 right-4 z-50 bg-fabrom-primary hover:bg-fabrom-primary/90 rounded-full w-12 h-12 shadow-lg"
+          >
+            <MessageCircle size={20} />
+          </Button>
+        )}
 
         {/* Mobile Chat panel */}
         {chatOpen && (
@@ -117,9 +119,9 @@ const StudentLayout = ({ children, activeTab, onTabChange }: StudentLayoutProps)
               <Button
                 onClick={() => setChatOpen(false)}
                 variant="ghost"
-                className="text-white hover:bg-white/20"
+                className="text-white hover:bg-white/20 h-8 w-8"
               >
-                <X size={20} />
+                <X size={16} />
               </Button>
             </div>
             <div className="flex-1">

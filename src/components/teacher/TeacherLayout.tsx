@@ -26,8 +26,8 @@ const TeacherLayout = ({ children, activeTab, onTabChange }: TeacherLayoutProps)
       {/* Mobile Sidebar */}
       <Sheet>
         <SheetTrigger asChild>
-          <Button variant="ghost" size="icon" className="lg:hidden fixed top-4 left-4 z-50 bg-slate-800 text-white hover:bg-slate-700">
-            <Menu size={20} />
+          <Button variant="ghost" size="icon" className="lg:hidden fixed top-3 left-3 z-50 bg-slate-800 text-white hover:bg-slate-700 h-8 w-8 rounded-md">
+            <Menu size={16} />
           </Button>
         </SheetTrigger>
         <SheetContent side="left" className="p-0 w-64 bg-slate-800 border-slate-700">
@@ -43,7 +43,7 @@ const TeacherLayout = ({ children, activeTab, onTabChange }: TeacherLayoutProps)
         {/* Main content with optional chat panel */}
         <div className="flex-1 flex overflow-hidden">
           {/* Content */}
-          <main className="flex-1 p-4 lg:p-6 overflow-y-auto">
+          <main className="flex-1 p-3 sm:p-4 lg:p-6 overflow-y-auto">
             {children}
           </main>
           
@@ -52,13 +52,15 @@ const TeacherLayout = ({ children, activeTab, onTabChange }: TeacherLayoutProps)
             <TeacherChat />
           </div>
           
-          {/* Mobile Chat toggle */}
-          <Button
-            onClick={() => setIsChatOpen(!isChatOpen)}
-            className="xl:hidden fixed bottom-4 right-4 z-50 bg-fabrom-primary hover:bg-fabrom-primary/90 rounded-full w-12 h-12"
-          >
-            💬
-          </Button>
+          {/* Mobile Chat toggle - caché quand chat ouvert */}
+          {!isChatOpen && (
+            <Button
+              onClick={() => setIsChatOpen(true)}
+              className="xl:hidden fixed bottom-4 right-4 z-50 bg-fabrom-primary hover:bg-fabrom-primary/90 rounded-full w-12 h-12 shadow-lg"
+            >
+              💬
+            </Button>
+          )}
           
           {/* Mobile Chat panel */}
           {isChatOpen && (
@@ -68,7 +70,7 @@ const TeacherLayout = ({ children, activeTab, onTabChange }: TeacherLayoutProps)
                 <Button
                   onClick={() => setIsChatOpen(false)}
                   variant="ghost"
-                  className="text-white hover:bg-slate-700"
+                  className="text-white hover:bg-slate-700 h-8 w-8"
                 >
                   ✕
                 </Button>
