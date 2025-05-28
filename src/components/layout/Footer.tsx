@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import { Link } from "react-router-dom";
 import { 
   Mail, 
@@ -11,9 +11,11 @@ import {
   Linkedin, 
   ArrowRight 
 } from "lucide-react";
+import TeacherLoginModal from "@/components/teacher/TeacherLoginModal";
 
 const Footer = () => {
   const currentYear = new Date().getFullYear();
+  const [isTeacherLoginOpen, setIsTeacherLoginOpen] = useState(false);
 
   return (
     <footer className="bg-fabrom-primary text-white overflow-x-hidden">
@@ -89,6 +91,15 @@ const Footer = () => {
                   <ArrowRight size={14} className="mr-2 flex-shrink-0" />
                   Actualités & Blog
                 </Link>
+              </li>
+              <li>
+                <button 
+                  onClick={() => setIsTeacherLoginOpen(true)}
+                  className="text-gray-300 hover:text-fabrom-secondary flex items-center break-words"
+                >
+                  <ArrowRight size={14} className="mr-2 flex-shrink-0" />
+                  Espace enseignant
+                </button>
               </li>
             </ul>
           </div>
@@ -169,6 +180,11 @@ const Footer = () => {
           </div>
         </div>
       </div>
+      
+      <TeacherLoginModal 
+        isOpen={isTeacherLoginOpen} 
+        onClose={() => setIsTeacherLoginOpen(false)} 
+      />
     </footer>
   );
 };

@@ -30,26 +30,26 @@ const TeacherSidebar = ({ activeTab, onTabChange }: TeacherSidebarProps) => {
   ];
 
   return (
-    <div className="w-64 bg-slate-800 border-r border-slate-700 flex flex-col">
+    <div className="w-64 bg-slate-800 border-r border-slate-700 flex flex-col h-full">
       {/* Logo */}
-      <div className="p-6 border-b border-slate-700">
+      <div className="p-4 lg:p-6 border-b border-slate-700">
         <div className="flex items-center space-x-3">
-          <div className="w-10 h-10 flex items-center justify-center border-2 border-fabrom-secondary/30 rounded-lg">
+          <div className="w-8 lg:w-10 h-8 lg:h-10 flex items-center justify-center border-2 border-fabrom-secondary/30 rounded-lg">
             <img 
               src="/lovable-uploads/2f9987e8-3b8c-4d64-8487-4c7917661aca.png" 
               alt="Université Fabrom" 
-              className="w-8 h-8 object-contain"
+              className="w-6 lg:w-8 h-6 lg:h-8 object-contain"
             />
           </div>
-          <div>
-            <span className="font-montserrat font-bold text-white text-lg">Espace</span>
-            <span className="font-montserrat font-bold text-fabrom-secondary text-lg ml-2">Enseignant</span>
+          <div className="hidden sm:block">
+            <span className="font-montserrat font-bold text-white text-base lg:text-lg">Espace</span>
+            <span className="font-montserrat font-bold text-fabrom-secondary text-base lg:text-lg ml-2">Enseignant</span>
           </div>
         </div>
       </div>
 
       {/* Navigation */}
-      <nav className="flex-1 p-4 space-y-2">
+      <nav className="flex-1 p-3 lg:p-4 space-y-1 lg:space-y-2 overflow-y-auto">
         {menuItems.map((item) => {
           const Icon = item.icon;
           const isActive = activeTab === item.id;
@@ -58,15 +58,15 @@ const TeacherSidebar = ({ activeTab, onTabChange }: TeacherSidebarProps) => {
             <Button
               key={item.id}
               variant={isActive ? "secondary" : "ghost"}
-              className={`w-full justify-start space-x-3 h-12 text-left ${
+              className={`w-full justify-start space-x-2 lg:space-x-3 h-10 lg:h-12 text-left text-sm lg:text-base ${
                 isActive 
                   ? "bg-fabrom-primary/20 text-fabrom-secondary border border-fabrom-primary/30" 
                   : "text-slate-300 hover:text-white hover:bg-slate-700"
               }`}
               onClick={() => onTabChange(item.id)}
             >
-              <Icon size={20} />
-              <span className="font-medium">{item.label}</span>
+              <Icon size={18} className="lg:w-5 lg:h-5" />
+              <span className="font-medium truncate">{item.label}</span>
             </Button>
           );
         })}
