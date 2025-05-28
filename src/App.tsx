@@ -11,6 +11,7 @@ import FormationDetailPage from "./pages/FormationDetailPage";
 import StudentDashboardPage from "./pages/StudentDashboardPage";
 import StudentLoginPage from "./pages/StudentLoginPage";
 import StudentRegistrationPage from "./pages/StudentRegistrationPage";
+import TeacherDashboardPage from "./pages/TeacherDashboardPage";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -29,6 +30,7 @@ const App = () => (
             <Route path="/espace-etudiant/connexion" element={<StudentLoginPage />} />
             <Route path="/espace-etudiant/inscription" element={<StudentRegistrationPage />} />
             <Route path="/espace-etudiant/tableau-de-bord" element={<StudentDashboardPage />} />
+            <Route path="/espace-enseignant/tableau-de-bord" element={<TeacherDashboardPage />} />
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
             <Route path="*" element={<NotFound />} />
           </Routes>
