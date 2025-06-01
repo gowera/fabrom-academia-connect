@@ -32,27 +32,27 @@ const TeacherSidebar = ({ activeTab, onTabChange }: TeacherSidebarProps) => {
   return (
     <div className="w-64 bg-slate-800 border-r border-slate-700 flex flex-col h-full">
       {/* Logo */}
-      <div className="p-4 lg:p-6 border-b border-slate-700">
+      <div className="p-4 xl:p-6 border-b border-slate-700 flex-shrink-0">
         <div className="flex items-center space-x-3">
-          <div className="w-10 h-10 lg:w-12 lg:h-12 flex items-center justify-center border-2 border-fabrom-secondary/30 rounded-lg bg-slate-700/50">
+          <div className="w-8 h-8 xl:w-12 xl:h-12 flex items-center justify-center border-2 border-fabrom-secondary/30 rounded-lg bg-slate-700/50">
             <img 
               src="/lovable-uploads/2f9987e8-3b8c-4d64-8487-4c7917661aca.png" 
               alt="Université Fabrom" 
-              className="w-8 lg:w-10 h-8 lg:h-10 object-contain"
+              className="w-6 h-6 xl:w-10 xl:h-10 object-contain"
             />
           </div>
           <div className="flex flex-col">
             <div className="flex flex-wrap items-center">
-              <span className="font-montserrat font-bold text-white text-sm lg:text-lg">Espace</span>
-              <span className="font-montserrat font-bold text-fabrom-secondary text-sm lg:text-lg ml-1 lg:ml-2">Enseignant</span>
+              <span className="font-montserrat font-bold text-white text-sm xl:text-lg">Espace</span>
+              <span className="font-montserrat font-bold text-fabrom-secondary text-sm xl:text-lg ml-1 xl:ml-2">Enseignant</span>
             </div>
-            <span className="text-xs text-slate-400 hidden lg:block">Université Fabrom</span>
+            <span className="text-xs text-slate-400 hidden xl:block">Université Fabrom</span>
           </div>
         </div>
       </div>
 
-      {/* Navigation */}
-      <nav className="flex-1 p-3 lg:p-4 space-y-1 lg:space-y-2 overflow-y-auto">
+      {/* Navigation - scrollable */}
+      <nav className="flex-1 p-3 xl:p-4 space-y-1 xl:space-y-2 overflow-y-auto min-h-0">
         {menuItems.map((item) => {
           const Icon = item.icon;
           const isActive = activeTab === item.id;
@@ -61,14 +61,14 @@ const TeacherSidebar = ({ activeTab, onTabChange }: TeacherSidebarProps) => {
             <Button
               key={item.id}
               variant={isActive ? "secondary" : "ghost"}
-              className={`w-full justify-start space-x-2 lg:space-x-3 h-10 lg:h-12 text-left text-sm lg:text-base ${
+              className={`w-full justify-start space-x-2 xl:space-x-3 h-10 xl:h-12 text-left text-sm xl:text-base ${
                 isActive 
                   ? "bg-fabrom-primary/20 text-fabrom-secondary border border-fabrom-primary/30" 
                   : "text-slate-300 hover:text-white hover:bg-slate-700"
               }`}
               onClick={() => onTabChange(item.id)}
             >
-              <Icon size={18} className="lg:w-5 lg:h-5 flex-shrink-0" />
+              <Icon size={16} className="xl:w-5 xl:h-5 flex-shrink-0" />
               <span className="font-medium truncate">{item.label}</span>
             </Button>
           );
