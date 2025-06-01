@@ -1,4 +1,28 @@
 
+export interface QuestionOption {
+  id: string;
+  text: string;
+  isCorrect: boolean;
+}
+
+export interface Question {
+  id: string;
+  type: 'multiple-choice' | 'true-false' | 'short-answer' | 'essay';
+  question: string;
+  options?: QuestionOption[];
+  correctAnswer?: string;
+  points: number;
+}
+
+export interface Quiz {
+  id: string;
+  title: string;
+  description: string;
+  questions: Question[];
+  timeLimit?: number; // en minutes
+  totalPoints: number;
+}
+
 export interface CourseStepContent {
   type: 'video' | 'document' | 'tp' | 'exam' | 'meeting';
   data: {
@@ -13,11 +37,13 @@ export interface CourseStepContent {
     // TP
     tpInstructions?: string;
     tpSubmissionLink?: string;
+    tpQuiz?: Quiz;
     
     // Examen
     examContent?: string;
     examOptions?: string[];
     examType?: 'multiple-choice' | 'open' | 'upload';
+    examQuiz?: Quiz;
     
     // Rencontre
     meetingPlatform?: 'google-meet' | 'zoom' | 'teams';
@@ -60,4 +86,27 @@ export interface CourseFormData {
   level: 'licence' | 'master' | 'doctorat';
   coverImageFile?: File;
   steps: CourseStep[];
+}
+
+export interface CalendarEvent {
+  id: string;
+  title: string;
+  date: Date;
+  type: 'meeting' | 'exam' | 'tp' | 'deadline';
+  courseId: string;
+  stepId: string;
+  description?: string;
+}
+
+export interface ExamItem {
+  id: string;
+  title: string;
+  courseTitle: string;
+  type: 'exam' | 'tp';
+  startDate?: Date;
+  endDate?: Date;
+  courseId: string;
+  stepId: string;
+  status: 'draft' | 'published' | 'completed';
+  submissions?: number;
 }

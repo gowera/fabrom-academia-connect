@@ -1,4 +1,3 @@
-
 import React, { useState, useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { Save, X, Upload, Calendar, Link, FileText, Video, Users, ClipboardList } from "lucide-react";
@@ -9,7 +8,8 @@ import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Switch } from "@/components/ui/switch";
-import { CourseStep, CourseStepContent } from "@/types/course";
+import { CourseStep, CourseStepContent, Quiz } from "@/types/course";
+import QuizBuilder from "./QuizBuilder";
 
 interface CourseStepFormProps {
   step?: CourseStep | null;
@@ -28,6 +28,7 @@ interface StepFormData {
 const CourseStepForm = ({ step, onSave, onCancel }: CourseStepFormProps) => {
   const [selectedFile, setSelectedFile] = useState<File | null>(null);
   const [contentData, setContentData] = useState<CourseStepContent['data']>({});
+  const [showQuizBuilder, setShowQuizBuilder] = useState(false);
   
   const {
     register,
@@ -64,6 +65,15 @@ const CourseStepForm = ({ step, onSave, onCancel }: CourseStepFormProps) => {
         setContentData(prev => ({ ...prev, documentFile: file }));
       }
     }
+  };
+
+  const handleQuizSave = (quiz: Quiz) => {
+    if (watchedType === 'tp') {
+      setContentData(prev => ({ ...prev, tpQuiz: quiz }));
+    } else if (watchedType === 'exam') {
+      setContentData(prev => ({ ...prev, examQuiz: quiz }));
+    }
+    setShowQuizBuilder(false);
   };
 
   const onSubmit = (data: StepFormData) => {
@@ -161,6 +171,40 @@ const CourseStepForm = ({ step, onSave, onCancel }: CourseStepFormProps) => {
                 rows={4}
               />
             </div>
+            
+            <div>
+              <Label className="text-slate-300">Questionnaire du TP</Label>
+              {contentData.tpQuiz ? (
+                <div className="mt-2 p-3 bg-slate-600 rounded border border-slate-500">
+                  <div className="flex justify-between items-center">
+                    <div>
+                      <p className="text-white font-medium">{contentData.tpQuiz.title}</p>
+                      <p className="text-sm text-slate-400">{contentData.tpQuiz.questions.length} question(s) - {contentData.tpQuiz.totalPoints} points</p>
+                    </div>
+                    <Button
+                      type="button"
+                      onClick={() => setShowQuizBuilder(true)}
+                      variant="outline"
+                      size="sm"
+                      className="border-slate-500 text-slate-300 hover:text-white hover:bg-slate-700"
+                    >
+                      Modifier
+                    </Button>
+                  </div>
+                </div>
+              ) : (
+                <Button
+                  type="button"
+                  onClick={() => setShowQuizBuilder(true)}
+                  variant="outline"
+                  className="mt-2 border-slate-600 text-slate-300 hover:text-white hover:bg-slate-700"
+                >
+                  <ClipboardList size={16} className="mr-2" />
+                  Créer un questionnaire
+                </Button>
+              )}
+            </div>
+
             <div>
               <Label className="text-slate-300">Lien de rendu (optionnel)</Label>
               <Input
@@ -170,6 +214,7 @@ const CourseStepForm = ({ step, onSave, onCancel }: CourseStepFormProps) => {
                 placeholder="https://forms.google.com/..."
               />
             </div>
+            
             <div className="grid grid-cols-2 gap-4">
               <div>
                 <Label className="text-slate-300">Date de début</Label>
@@ -206,6 +251,40 @@ const CourseStepForm = ({ step, onSave, onCancel }: CourseStepFormProps) => {
                 rows={6}
               />
             </div>
+
+            <div>
+              <Label className="text-slate-300">Questionnaire de l'examen</Label>
+              {contentData.examQuiz ? (
+                <div className="mt-2 p-3 bg-slate-600 rounded border border-slate-500">
+                  <div className="flex justify-between items-center">
+                    <div>
+                      <p className="text-white font-medium">{contentData.examQuiz.title}</p>
+                      <p className="text-sm text-slate-400">{contentData.examQuiz.questions.length} question(s) - {contentData.examQuiz.totalPoints} points</p>
+                    </div>
+                    <Button
+                      type="button"
+                      onClick={() => setShowQuizBuilder(true)}
+                      variant="outline"
+                      size="sm"
+                      className="border-slate-500 text-slate-300 hover:text-white hover:bg-slate-700"
+                    >
+                      Modifier
+                    </Button>
+                  </div>
+                </div>
+              ) : (
+                <Button
+                  type="button"
+                  onClick={() => setShowQuizBuilder(true)}
+                  variant="outline"
+                  className="mt-2 border-slate-600 text-slate-300 hover:text-white hover:bg-slate-700"
+                >
+                  <ClipboardList size={16} className="mr-2" />
+                  Créer un questionnaire
+                </Button>
+              )}
+            </div>
+
             <div>
               <Label className="text-slate-300">Type d'examen</Label>
               <Select 
@@ -222,6 +301,7 @@ const CourseStepForm = ({ step, onSave, onCancel }: CourseStepFormProps) => {
                 </SelectContent>
               </Select>
             </div>
+            
             <div className="grid grid-cols-2 gap-4">
               <div>
                 <Label className="text-slate-300">Date de début</Label>
@@ -289,6 +369,16 @@ const CourseStepForm = ({ step, onSave, onCancel }: CourseStepFormProps) => {
         return null;
     }
   };
+
+  if (showQuizBuilder) {
+    return (
+      <QuizBuilder
+        quiz={(watchedType === 'tp' ? contentData.tpQuiz : contentData.examQuiz) || undefined}
+        onSave={handleQuizSave}
+        onCancel={() => setShowQuizBuilder(false)}
+      />
+    );
+  }
 
   const getStepIcon = (type: string) => {
     switch (type) {
