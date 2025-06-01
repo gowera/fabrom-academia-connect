@@ -80,100 +80,100 @@ const Dashboard = ({ studentName }: DashboardProps) => {
   ];
 
   return (
-    <div className="space-y-6 animate-fade-in">
+    <div className="space-y-4 sm:space-y-6 animate-fade-in max-w-full">
       {/* Message de bienvenue */}
-      <div className="bg-gradient-to-r from-fabrom-primary to-fabrom-accent text-white rounded-2xl p-6 relative overflow-hidden">
+      <div className="bg-gradient-to-r from-fabrom-primary to-fabrom-accent text-white rounded-xl sm:rounded-2xl p-4 sm:p-6 relative overflow-hidden">
         <div className="relative z-10">
-          <h2 className="text-2xl font-montserrat font-bold mb-2">
+          <h2 className="text-xl sm:text-2xl font-montserrat font-bold mb-2">
             Bonjour {studentName} ! 👋
           </h2>
-          <p className="text-white/90 mb-4">
+          <p className="text-white/90 mb-4 text-sm sm:text-base">
             Vous avez 2 cours à suivre aujourd'hui. Continuez votre excellent travail !
           </p>
-          <Button className="bg-white text-fabrom-primary hover:bg-white/90">
+          <Button className="bg-white text-fabrom-primary hover:bg-white/90 text-sm sm:text-base">
             <Play size={16} className="mr-2" />
             Continuer mes cours
           </Button>
         </div>
-        <div className="absolute top-0 right-0 w-32 h-32 bg-white/10 rounded-full -translate-y-8 translate-x-8" />
-        <div className="absolute bottom-0 right-0 w-24 h-24 bg-white/5 rounded-full translate-y-8 translate-x-8" />
+        <div className="absolute top-0 right-0 w-24 h-24 sm:w-32 sm:h-32 bg-white/10 rounded-full -translate-y-6 sm:-translate-y-8 translate-x-6 sm:translate-x-8" />
+        <div className="absolute bottom-0 right-0 w-16 h-16 sm:w-24 sm:h-24 bg-white/5 rounded-full translate-y-6 sm:translate-y-8 translate-x-6 sm:translate-x-8" />
       </div>
 
       {/* Statistiques */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-        <div className="bg-white rounded-xl p-6 shadow-sm border border-gray-100 hover:shadow-md transition-shadow">
-          <div className="flex items-center justify-between mb-4">
-            <div className="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center">
-              <BookOpen size={24} className="text-blue-600" />
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+        <div className="bg-white rounded-lg sm:rounded-xl p-3 sm:p-6 shadow-sm border border-gray-100 hover:shadow-md transition-shadow">
+          <div className="flex items-center justify-between mb-2 sm:mb-4">
+            <div className="w-8 h-8 sm:w-12 sm:h-12 bg-blue-100 rounded-lg flex items-center justify-center">
+              <BookOpen size={16} className="sm:w-6 sm:h-6 text-blue-600" />
             </div>
-            <span className="text-2xl font-bold text-fabrom-primary">
+            <span className="text-lg sm:text-2xl font-bold text-fabrom-primary">
               {studentStats.coursesInProgress}
             </span>
           </div>
-          <h3 className="font-medium text-fabrom-dark">Cours en cours</h3>
-          <p className="text-sm text-fabrom-dark/60">Ce semestre</p>
+          <h3 className="font-medium text-fabrom-dark text-xs sm:text-base">Cours en cours</h3>
+          <p className="text-xs text-fabrom-dark/60">Ce semestre</p>
         </div>
 
-        <div className="bg-white rounded-xl p-6 shadow-sm border border-gray-100 hover:shadow-md transition-shadow">
-          <div className="flex items-center justify-between mb-4">
-            <div className="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center">
-              <Award size={24} className="text-green-600" />
+        <div className="bg-white rounded-lg sm:rounded-xl p-3 sm:p-6 shadow-sm border border-gray-100 hover:shadow-md transition-shadow">
+          <div className="flex items-center justify-between mb-2 sm:mb-4">
+            <div className="w-8 h-8 sm:w-12 sm:h-12 bg-green-100 rounded-lg flex items-center justify-center">
+              <Award size={16} className="sm:w-6 sm:h-6 text-green-600" />
             </div>
-            <span className="text-2xl font-bold text-fabrom-primary">
+            <span className="text-lg sm:text-2xl font-bold text-fabrom-primary">
               {studentStats.completedAssignments}
             </span>
           </div>
-          <h3 className="font-medium text-fabrom-dark">Devoirs terminés</h3>
-          <p className="text-sm text-fabrom-dark/60">Sur 15 au total</p>
+          <h3 className="font-medium text-fabrom-dark text-xs sm:text-base">Devoirs terminés</h3>
+          <p className="text-xs text-fabrom-dark/60">Sur 15 au total</p>
         </div>
 
-        <div className="bg-white rounded-xl p-6 shadow-sm border border-gray-100 hover:shadow-md transition-shadow">
-          <div className="flex items-center justify-between mb-4">
-            <div className="w-12 h-12 bg-orange-100 rounded-lg flex items-center justify-center">
-              <Clock size={24} className="text-orange-600" />
+        <div className="bg-white rounded-lg sm:rounded-xl p-3 sm:p-6 shadow-sm border border-gray-100 hover:shadow-md transition-shadow">
+          <div className="flex items-center justify-between mb-2 sm:mb-4">
+            <div className="w-8 h-8 sm:w-12 sm:h-12 bg-orange-100 rounded-lg flex items-center justify-center">
+              <Clock size={16} className="sm:w-6 sm:h-6 text-orange-600" />
             </div>
-            <span className="text-2xl font-bold text-fabrom-primary">
+            <span className="text-lg sm:text-2xl font-bold text-fabrom-primary">
               {studentStats.hoursThisWeek}h
             </span>
           </div>
-          <h3 className="font-medium text-fabrom-dark">Heures d'étude</h3>
-          <p className="text-sm text-fabrom-dark/60">Cette semaine</p>
+          <h3 className="font-medium text-fabrom-dark text-xs sm:text-base">Heures d'étude</h3>
+          <p className="text-xs text-fabrom-dark/60">Cette semaine</p>
         </div>
 
-        <div className="bg-white rounded-xl p-6 shadow-sm border border-gray-100 hover:shadow-md transition-shadow">
-          <div className="flex items-center justify-between mb-4">
-            <div className="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center">
-              <TrendingUp size={24} className="text-purple-600" />
+        <div className="bg-white rounded-lg sm:rounded-xl p-3 sm:p-6 shadow-sm border border-gray-100 hover:shadow-md transition-shadow">
+          <div className="flex items-center justify-between mb-2 sm:mb-4">
+            <div className="w-8 h-8 sm:w-12 sm:h-12 bg-purple-100 rounded-lg flex items-center justify-center">
+              <TrendingUp size={16} className="sm:w-6 sm:h-6 text-purple-600" />
             </div>
-            <span className="text-2xl font-bold text-fabrom-primary">
+            <span className="text-lg sm:text-2xl font-bold text-fabrom-primary">
               {studentStats.overallProgress}%
             </span>
           </div>
-          <h3 className="font-medium text-fabrom-dark">Progression</h3>
-          <p className="text-sm text-fabrom-dark/60">Générale</p>
+          <h3 className="font-medium text-fabrom-dark text-xs sm:text-base">Progression</h3>
+          <p className="text-xs text-fabrom-dark/60">Générale</p>
         </div>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+      <div className="grid grid-cols-1 xl:grid-cols-3 gap-4 sm:gap-6">
         {/* Cours récents */}
-        <div className="lg:col-span-2">
+        <div className="xl:col-span-2">
           <div className="bg-white rounded-xl shadow-sm border border-gray-100">
-            <div className="p-6 border-b border-gray-100">
+            <div className="p-4 sm:p-6 border-b border-gray-100">
               <div className="flex items-center justify-between">
-                <h3 className="text-lg font-semibold text-fabrom-dark">
+                <h3 className="text-base sm:text-lg font-semibold text-fabrom-dark">
                   Continuer mes cours
                 </h3>
-                <Button variant="ghost" size="sm">
-                  Voir tout <ChevronRight size={16} className="ml-1" />
+                <Button variant="ghost" size="sm" className="text-xs sm:text-sm">
+                  Voir tout <ChevronRight size={14} className="ml-1" />
                 </Button>
               </div>
             </div>
             
             <div className="divide-y divide-gray-100">
               {recentCourses.map((course) => (
-                <div key={course.id} className="p-6 hover:bg-gray-50 transition-colors">
+                <div key={course.id} className="p-4 sm:p-6 hover:bg-gray-50 transition-colors">
                   <div className="flex items-center justify-between mb-3">
-                    <h4 className="font-medium text-fabrom-primary">
+                    <h4 className="font-medium text-fabrom-primary text-sm sm:text-base">
                       {course.title}
                     </h4>
                     <span className="text-xs bg-blue-100 text-blue-700 px-2 py-1 rounded-full">
@@ -182,18 +182,18 @@ const Dashboard = ({ studentName }: DashboardProps) => {
                   </div>
                   
                   <div className="space-y-3">
-                    <div className="flex items-center justify-between text-sm text-fabrom-dark/60">
+                    <div className="flex items-center justify-between text-xs sm:text-sm text-fabrom-dark/60">
                       <span>Progression: {course.progress}%</span>
-                      <span>{course.dueDate}</span>
+                      <span className="hidden sm:inline">{course.dueDate}</span>
                     </div>
                     
                     <Progress value={course.progress} className="h-2" />
                     
-                    <div className="flex items-center justify-between">
-                      <span className="text-sm text-fabrom-dark/70">
-                        Prochaine leçon: {course.nextLesson}
+                    <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+                      <span className="text-xs sm:text-sm text-fabrom-dark/70">
+                        Prochaine: {course.nextLesson}
                       </span>
-                      <Button size="sm" className="bg-fabrom-primary hover:bg-fabrom-primary/90">
+                      <Button size="sm" className="bg-fabrom-primary hover:bg-fabrom-primary/90 w-full sm:w-auto">
                         <Play size={14} className="mr-1" />
                         Continuer
                       </Button>
@@ -205,31 +205,32 @@ const Dashboard = ({ studentName }: DashboardProps) => {
           </div>
         </div>
 
-        {/* Événements à venir */}
-        <div className="space-y-6">
+        {/* Événements et achievements */}
+        <div className="space-y-4 sm:space-y-6">
+          {/* Événements à venir */}
           <div className="bg-white rounded-xl shadow-sm border border-gray-100">
-            <div className="p-6 border-b border-gray-100">
-              <h3 className="text-lg font-semibold text-fabrom-dark">
+            <div className="p-4 sm:p-6 border-b border-gray-100">
+              <h3 className="text-base sm:text-lg font-semibold text-fabrom-dark">
                 Événements à venir
               </h3>
             </div>
             
-            <div className="p-6 space-y-4">
+            <div className="p-4 sm:p-6 space-y-4">
               {upcomingEvents.map((event, index) => (
                 <div key={index} className="flex items-start space-x-3">
-                  <div className={`w-10 h-10 rounded-lg flex items-center justify-center flex-shrink-0 ${
+                  <div className={`w-8 h-8 sm:w-10 sm:h-10 rounded-lg flex items-center justify-center flex-shrink-0 ${
                     event.type === "exam" ? "bg-red-100" : 
                     event.type === "assignment" ? "bg-orange-100" : "bg-purple-100"
                   }`}>
                     {event.type === "exam" ? (
-                      <FileText size={18} className="text-red-600" />
+                      <FileText size={16} className="sm:w-5 sm:h-5 text-red-600" />
                     ) : event.type === "assignment" ? (
-                      <Target size={18} className="text-orange-600" />
+                      <Target size={16} className="sm:w-5 sm:h-5 text-orange-600" />
                     ) : (
-                      <Users size={18} className="text-purple-600" />
+                      <Users size={16} className="sm:w-5 sm:h-5 text-purple-600" />
                     )}
                   </div>
-                  <div className="flex-1">
+                  <div className="flex-1 min-w-0">
                     <h4 className="font-medium text-fabrom-dark text-sm">
                       {event.title}
                     </h4>
@@ -241,8 +242,8 @@ const Dashboard = ({ studentName }: DashboardProps) => {
               ))}
             </div>
             
-            <div className="p-6 pt-0">
-              <Button variant="outline" className="w-full">
+            <div className="p-4 sm:p-6 pt-0">
+              <Button variant="outline" className="w-full text-sm">
                 <Calendar size={16} className="mr-2" />
                 Voir le calendrier
               </Button>
@@ -251,21 +252,21 @@ const Dashboard = ({ studentName }: DashboardProps) => {
 
           {/* Achievements */}
           <div className="bg-white rounded-xl shadow-sm border border-gray-100">
-            <div className="p-6 border-b border-gray-100">
-              <h3 className="text-lg font-semibold text-fabrom-dark">
+            <div className="p-4 sm:p-6 border-b border-gray-100">
+              <h3 className="text-base sm:text-lg font-semibold text-fabrom-dark">
                 Accomplissements
               </h3>
             </div>
             
-            <div className="p-6 space-y-3">
+            <div className="p-4 sm:p-6 space-y-3">
               {achievements.map((achievement, index) => (
                 <div key={index} className={`flex items-center space-x-3 p-3 rounded-lg ${
                   achievement.unlocked ? "bg-fabrom-light" : "bg-gray-50"
                 }`}>
-                  <span className={`text-2xl ${!achievement.unlocked && "grayscale"}`}>
+                  <span className={`text-xl sm:text-2xl ${!achievement.unlocked && "grayscale"}`}>
                     {achievement.icon}
                   </span>
-                  <span className={`font-medium ${
+                  <span className={`font-medium text-sm sm:text-base ${
                     achievement.unlocked ? "text-fabrom-dark" : "text-fabrom-dark/50"
                   }`}>
                     {achievement.title}
