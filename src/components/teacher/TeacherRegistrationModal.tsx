@@ -1,8 +1,6 @@
 
 import React, { useState } from "react";
-import { createUserWithEmailAndPassword } from "firebase/auth";
-import { doc, setDoc } from "firebase/firestore";
-import { auth, db } from "@/lib/firebase";
+import { createTeacherAccount } from "@/services/supabaseTeacherService";
 import { useNavigate } from "react-router-dom";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
@@ -69,30 +67,12 @@ const TeacherRegistrationModal = ({ isOpen, onClose, onBackToLogin }: TeacherReg
     setIsLoading(true);
 
     try {
-      // Créer le compte utilisateur
-      const userCredential = await createUserWithEmailAndPassword(auth, formData.email, formData.password);
-      const user = userCredential.user;
-
-      // Sauvegarder les informations de l'enseignant dans Firestore
-      await setDoc(doc(db, "teachers", user.uid), {
-        firstName: formData.firstName,
-        lastName: formData.lastName,
-        email: formData.email,
-        phone: formData.phone,
-        dateOfBirth: formData.dateOfBirth,
-        gender: formData.gender,
-        specialization: formData.specialization,
-        qualification: formData.qualification,
-        experience: formData.experience,
-        motivation: formData.motivation,
-        status: "pending", // Statut en attente d'approbation
-        createdAt: new Date().toISOString(),
-        role: "teacher"
-      });
+      // Create teacher account with Supabase
+      await createTeacherAccount(formData);
 
       toast({
         title: "Inscription réussie !",
-        description: "Votre candidature a été soumise. Vous serez contacté sous peu.",
+        description: "Votre candidature a été soumise. Vérifiez votre email pour confirmer votre inscription.",
       });
 
       onClose();

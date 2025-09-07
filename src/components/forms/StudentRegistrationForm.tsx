@@ -1,9 +1,7 @@
 
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { createUserWithEmailAndPassword } from "firebase/auth";
-import { auth } from "@/lib/firebase";
-import { createStudentProfile } from "@/services/studentService";
+import { createStudentAccount } from "@/services/supabaseStudentService";
 import { RegistrationFormData } from "@/types/student";
 import { useToast } from "@/hooks/use-toast";
 import { Button } from "@/components/ui/button";
@@ -104,19 +102,12 @@ const StudentRegistrationForm = () => {
     setLoading(true);
 
     try {
-      // Create Firebase user
-      const userCredential = await createUserWithEmailAndPassword(
-        auth,
-        formData.email,
-        formData.password
-      );
-
-      // Create student profile
-      await createStudentProfile(userCredential.user.uid, formData);
+      // Create student account with Supabase
+      await createStudentAccount(formData);
 
       toast({
         title: "Inscription réussie",
-        description: "Votre compte a été créé avec succès",
+        description: "Votre compte a été créé avec succès. Vérifiez votre email pour confirmer votre inscription.",
       });
 
       navigate("/espace-etudiant/tableau-de-bord");

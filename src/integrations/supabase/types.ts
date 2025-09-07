@@ -14,7 +14,138 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      profiles: {
+        Row: {
+          created_at: string
+          email: string
+          id: string
+          role: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          email: string
+          id?: string
+          role: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          email?: string
+          id?: string
+          role?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      students: {
+        Row: {
+          created_at: string
+          date_of_birth: string
+          documents: Json | null
+          email: string
+          full_name: string
+          gender: string
+          id: string
+          phone: string
+          program: string
+          status: string
+          study_level: string
+          terms_accepted: boolean
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          date_of_birth: string
+          documents?: Json | null
+          email: string
+          full_name: string
+          gender: string
+          id?: string
+          phone: string
+          program: string
+          status?: string
+          study_level: string
+          terms_accepted?: boolean
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          date_of_birth?: string
+          documents?: Json | null
+          email?: string
+          full_name?: string
+          gender?: string
+          id?: string
+          phone?: string
+          program?: string
+          status?: string
+          study_level?: string
+          terms_accepted?: boolean
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      teachers: {
+        Row: {
+          created_at: string
+          date_of_birth: string
+          email: string
+          experience: string
+          first_name: string
+          gender: string
+          id: string
+          last_name: string
+          motivation: string
+          phone: string
+          qualification: string
+          specialization: string
+          status: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          date_of_birth: string
+          email: string
+          experience: string
+          first_name: string
+          gender: string
+          id?: string
+          last_name: string
+          motivation: string
+          phone: string
+          qualification: string
+          specialization: string
+          status?: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          date_of_birth?: string
+          email?: string
+          experience?: string
+          first_name?: string
+          gender?: string
+          id?: string
+          last_name?: string
+          motivation?: string
+          phone?: string
+          qualification?: string
+          specialization?: string
+          status?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
