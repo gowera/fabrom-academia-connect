@@ -23,7 +23,7 @@ const NavActions = ({ isMobile = false, onClick }: NavActionsProps) => {
             Espace étudiant
           </Button>
         </Link>
-        <Link to="/admission" onClick={onClick}>
+        <Link to="/espace-etudiant/inscription" onClick={onClick}>
           <Button className="btn-primary w-full">S'inscrire</Button>
         </Link>
       </div>
@@ -43,7 +43,7 @@ const NavActions = ({ isMobile = false, onClick }: NavActionsProps) => {
           Espace étudiant
         </Button>
       </Link>
-      <Link to="/admission">
+      <Link to="/espace-etudiant/inscription">
         <Button className="btn-primary">S'inscrire</Button>
       </Link>
     </div>

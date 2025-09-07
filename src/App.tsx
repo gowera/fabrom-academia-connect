@@ -12,6 +12,9 @@ import StudentDashboardPage from "./pages/StudentDashboardPage";
 import StudentLoginPage from "./pages/StudentLoginPage";
 import StudentRegistrationPage from "./pages/StudentRegistrationPage";
 import TeacherDashboardPage from "./pages/TeacherDashboardPage";
+import DiplomasPage from "./pages/DiplomasPage";
+import NewsPage from "./pages/NewsPage";
+import ContactPage from "./pages/ContactPage";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -27,6 +30,9 @@ const App = () => (
             <Route path="/" element={<Index />} />
             <Route path="/formations" element={<FormationsPage />} />
             <Route path="/formations/:level/:id" element={<FormationDetailPage />} />
+            <Route path="/diplomes" element={<DiplomasPage />} />
+            <Route path="/actualites" element={<NewsPage />} />
+            <Route path="/contact" element={<ContactPage />} />
             <Route path="/espace-etudiant/connexion" element={<StudentLoginPage />} />
             <Route path="/espace-etudiant/inscription" element={<StudentRegistrationPage />} />
             <Route path="/espace-etudiant/tableau-de-bord" element={<StudentDashboardPage />} />

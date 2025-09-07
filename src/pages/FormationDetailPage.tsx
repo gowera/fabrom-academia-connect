@@ -395,7 +395,7 @@ const FormationDetailPage = () => {
               </ul>
 
               <div className="space-y-3">
-                <Link to="/admission">
+                <Link to="/espace-etudiant/inscription">
                   <Button className="w-full btn-primary">
                     S'inscrire à ce programme
                   </Button>

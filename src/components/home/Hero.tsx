@@ -25,7 +25,7 @@ const Hero = () => {
                   <ArrowRight size={18} className="ml-2" />
                 </Button>
               </Link>
-              <Link to="/admission">
+              <Link to="/espace-etudiant/inscription">
                 <Button className="bg-white text-fabrom-primary hover:bg-white/90 flex items-center text-base lg:text-lg h-12 px-6 shadow-lg w-full sm:w-auto">
                   S'inscrire maintenant
                 </Button>
