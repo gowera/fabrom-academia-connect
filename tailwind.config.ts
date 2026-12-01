@@ -63,13 +63,13 @@ export default {
 					border: 'hsl(var(--sidebar-border))',
 					ring: 'hsl(var(--sidebar-ring))'
 				},
-				// Palette de couleurs Université Fabrom
+				// Legacy palette aliases use the academy semantic tokens
 				fabrom: {
-					primary: '#1a365d',    // Bleu royal profond
-					secondary: '#c9a227',  // Or académique
-					accent: '#3182ce',     // Bleu clair pour les accents
-					light: '#f3f4f6',      // Gris très clair pour les fonds
-					dark: '#2d3748',       // Gris foncé pour les textes
+					primary: 'hsl(var(--primary))',    // Bleu royal profond
+					secondary: 'hsl(var(--secondary))',  // Or académique
+					accent: 'hsl(var(--accent))',     // Bleu clair pour les accents
+					light: 'hsl(var(--muted))',      // Gris très clair pour les fonds
+					dark: 'hsl(var(--foreground))',       // Gris foncé pour les textes
 				}
 			},
 			borderRadius: {
