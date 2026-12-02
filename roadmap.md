@@ -4,4 +4,5 @@
 - [ ] Client WordPress conforme au plugin, authentification et espace étudiant.
 - [ ] Calendrier, lecteur, évaluations, certificats, notifications et profil.
 - [ ] Vérifications mobiles et tests du client API.
-- [ ] Connexion réelle et tests d’intégration : jeuxdesix.com reçu ; attend un compte de test.
+- [x] Remplacer l’adresse du plugin et de l’espace formateur par oredytech.com.
+- [ ] Connexion réelle et tests d’intégration authentifiés : oredytech.com ; attend un compte de test.

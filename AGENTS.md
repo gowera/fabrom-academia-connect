@@ -3,3 +3,4 @@
 - Keep WordPress access and refresh tokens in memory and rotate them through the plugin refresh endpoint; the plugin does not supply HttpOnly session cookies, so no persistent browser token storage is used.
 - All requests use the centralized API client and verified plugin routes; unsupported operations must show an explicit limitation rather than simulated success.
 - Public pages and the student workspace share semantic color tokens and the same uploaded logo; teacher administration remains in WordPress.
+- Derive the plugin API and teacher administration URLs from one WordPress configuration so changing installations cannot leave links on a different site.

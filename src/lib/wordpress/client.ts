@@ -1,11 +1,10 @@
 import type { Envelope, Tokens } from './types';
+import { wordpressUrls } from './config';
 export class WordPressError extends Error {
   constructor(message: string, public status: number, public code = 'network_error') { super(message); }
 }
 export function normalizeApiUrl(value: string): string {
-  const url = new URL(value);
-  if (url.protocol !== 'https:' && url.hostname !== 'localhost') throw new Error('L’adresse WordPress doit utiliser HTTPS.');
-  return `${url.origin}${url.pathname.replace(/\/$/, '').replace(/\/wp-json(?:\/oredy-class\/v1)?$/, '')}/wp-json/oredy-class/v1`;
+  return wordpressUrls(value).apiUrl;
 }
 export class WordPressClient {
   private tokens: Tokens | null = null;
@@ -46,7 +45,9 @@ export class WordPressClient {
     finally { this.tokens = null; }
   }
 }
-export const api = new WordPressClient(normalizeApiUrl(import.meta.env.VITE_WORDPRESS_API_URL || 'https://jeuxdesix.com'));
+const urls = wordpressUrls(import.meta.env.VITE_WORDPRESS_API_URL || undefined);
+export const wordpressAdminUrl = urls.adminUrl;
+export const api = new WordPressClient(urls.apiUrl);
 export function safeUrl(value?: string | null): string | undefined {
   if (!value) return undefined;
   try { const url = new URL(value); return ['https:', 'http:'].includes(url.protocol) ? url.href : undefined; } catch { return undefined; }
