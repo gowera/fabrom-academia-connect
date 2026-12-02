@@ -19,10 +19,14 @@ export class WordPressClient {
   }
   async request<T>(path: string, options: RequestInit = {}, authenticated = true, retry = true): Promise<Envelope<T>> {
     let response: Response;
+    const headers = new Headers(options.headers);
+    headers.set('Accept', 'application/json');
+    if (options.body && !(options.body instanceof FormData)) headers.set('Content-Type', 'application/json');
+    if (authenticated && this.tokens) headers.set('Authorization', `Bearer ${this.tokens.access_token}`);
     try {
       response = await fetch(`${this.baseUrl}${path}`, {
         ...options, signal: options.signal ?? AbortSignal.timeout(15000),
-        headers: { 'Content-Type': 'application/json', ...options.headers, ...(authenticated && this.tokens ? { Authorization: `Bearer ${this.tokens.access_token}` } : {}) },
+        headers,
       });
     } catch { throw new WordPressError('Connexion à FABROM ACCADEMY indisponible. Veuillez réessayer dans un instant.', 0); }
     if (response.status === 401 && authenticated && this.tokens && retry) {
