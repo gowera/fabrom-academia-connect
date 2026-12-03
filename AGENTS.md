@@ -4,3 +4,4 @@
 - All requests use the centralized API client and verified plugin routes; unsupported operations must show an explicit limitation rather than simulated success.
 - Public pages and the student workspace share semantic color tokens and the same uploaded logo; teacher administration remains in WordPress.
 - Derive the plugin API and teacher administration URLs from one WordPress configuration so changing installations cannot leave links on a different site.
+- Mount academy public routes and nested student pages under one BrowserRouter and AcademyAuth; student content uses verified plugin endpoints, avoiding legacy stores.

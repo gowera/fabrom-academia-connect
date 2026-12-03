@@ -7,3 +7,4 @@
 - [ ] Vérifications mobiles et tests du client API.
 - [x] Remplacer l’adresse du plugin et de l’espace formateur par oredytech.com.
 - [ ] Connexion réelle et tests d’intégration authentifiés : oredytech.com ; attend un compte de test.
+- [ ] Afficher l’adresse officielle formation@oredytech.com sur la page Contact.

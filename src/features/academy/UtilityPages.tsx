@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import { ArrowRight, ArrowUpRight, ShieldCheck, BookOpen } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { api, wordpressAdminUrl } from '@/lib/wordpress/client';
@@ -18,7 +18,8 @@ export function NotFoundPage() {
 
 export function CertificateVerificationPage() {
   usePageTitle('Vérifier un certificat');
-  const [code, setCode] = useState('');
+  const [params] = useSearchParams();
+  const [code, setCode] = useState(params.get('code') || '');
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
   const [result, setResult] = useState<Record<string, unknown> | null>(null);
