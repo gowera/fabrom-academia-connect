@@ -1,4 +1,6 @@
 # Transformation FABROM ACCADEMY
+- [x] Diagnostiquer l’échec de connexion après authentification et préciser le message d’erreur ; accès au profil bloqué car Authorization est absent des en-têtes CORS autorisés.
+- [ ] Autoriser les origines SPA dans les paramètres Oredy Class sur oredytech.com, puis vérifier une connexion réelle ; attend la modification des paramètres WordPress par le propriétaire.
 - [ ] Remplacer toutes les pages actives de l’ancien site par la nouvelle plateforme WordPress.
 - [ ] Nouvelle identité, accueil et navigation publique.
 - [ ] Catalogue, détails, pages institutionnelles et formulaires.

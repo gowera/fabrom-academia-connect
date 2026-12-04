@@ -28,7 +28,12 @@ export class WordPressClient {
         ...options, signal: options.signal ?? AbortSignal.timeout(15000),
         headers,
       });
-    } catch { throw new WordPressError('Connexion à FABROM ACCADEMY indisponible. Veuillez réessayer dans un instant.', 0); }
+    } catch {
+      if (authenticated && path === '/auth/me') {
+        throw new WordPressError('Impossible de charger votre profil depuis oredytech.com. Votre connexion ne peut pas être finalisée. Si le problème persiste, contactez l’académie : formation@oredytech.com.', 0, 'profile_network_error');
+      }
+      throw new WordPressError('Le service de FABROM ACCADEMY sur oredytech.com est inaccessible. Veuillez réessayer dans un instant.', 0);
+    }
     if (response.status === 401 && authenticated && this.tokens && retry) {
       try {
         this.refreshing ??= this.refresh().finally(() => { this.refreshing = null; });
@@ -49,7 +54,7 @@ export class WordPressClient {
     finally { this.tokens = null; }
   }
 }
-const urls = wordpressUrls(import.meta.env.VITE_WORDPRESS_API_URL || undefined);
+const urls = wordpressUrls(import.meta.env?.VITE_WORDPRESS_API_URL || undefined);
 export const wordpressAdminUrl = urls.adminUrl;
 export const api = new WordPressClient(urls.apiUrl);
 export function safeUrl(value?: string | null): string | undefined {
