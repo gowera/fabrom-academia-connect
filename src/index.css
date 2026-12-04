@@ -20,6 +20,8 @@
     --hero-muted: 210 10% 81%; --hero-overlay: linear-gradient(90deg, hsl(210 10% 10% / .92) 0%, hsl(210 10% 10% / .8) 31%, hsl(210 10% 10% / .28) 65%, hsl(210 10% 10% / .05) 100%);
     --hero-bottom-overlay: linear-gradient(0deg, hsl(210 10% 10% / .72), transparent);
     --brand-shadow: 0 5px 22px hsl(210 10% 14% / .07);
+    --footer-background: 210 10% 10%; --footer-foreground: 0 0% 96%;
+    --footer-muted: 210 6% 73%; --footer-border: 210 8% 26%; --footer-accent: 43 95% 60%;
   }
   .dark {
     --background: 210 9% 12%; --foreground: 0 0% 96%; --card: 210 8% 16%; --card-foreground: 0 0% 96%;
@@ -92,10 +94,12 @@
   .academy-step span { font-family:'Montserrat',sans-serif; font-size:30px; color:hsl(var(--border)); }
   .academy-invitation { background:hsl(var(--sidebar-background)); color:hsl(var(--sidebar-foreground)); padding-block:60px; }
   .academy-invitation .academy-eyebrow { color:hsl(var(--secondary)); }
-  .academy-footer { padding-top:65px; }
-  .academy-footer a:not(.academy-logo) { display:flex; align-items:center; gap:5px; font-size:12px; color:hsl(var(--muted-foreground)); margin-bottom:15px; }
-  .academy-footer a:hover { color:hsl(var(--primary)); }
-  .academy-footer-bottom { border-top:1px solid hsl(var(--border)); padding-block:25px; margin-top:50px; font-size:10px; display:flex; align-items:center; justify-content:space-between; gap:20px; color:hsl(var(--muted-foreground)); }
+  .academy-footer { padding-top:65px; background:hsl(var(--footer-background)); color:hsl(var(--footer-foreground)); }
+  .academy-footer .text-muted-foreground { color:hsl(var(--footer-muted)); }
+  .academy-footer .academy-logo img { border-color:hsl(var(--footer-border)); }
+  .academy-footer a:not(.academy-logo) { display:flex; align-items:center; gap:5px; font-size:12px; color:hsl(var(--footer-muted)); margin-bottom:15px; }
+  .academy-footer a:hover { color:hsl(var(--footer-accent)); }
+  .academy-footer-bottom { border-top:1px solid hsl(var(--footer-border)); padding-block:25px; margin-top:50px; font-size:10px; display:flex; align-items:center; justify-content:space-between; gap:20px; color:hsl(var(--footer-muted)); }
   .academy-footer-bottom a:not(.academy-logo) { margin:0; font-size:10px; }
   .academy-page-heading { padding-block:60px; background:hsl(var(--muted)); }
   .academy-page-heading h1 { font-size:42px; line-height:1.25; max-width:900px; }
