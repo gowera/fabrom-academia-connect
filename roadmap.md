@@ -1,4 +1,6 @@
 # Transformation FABROM ACCADEMY
+- [x] Vérifier le blocage sur LWS : Authorization et PATCH absents des autorisations renvoyées ; instructions de test temporaire sans LWSCache fournies.
+- [ ] Vérifier les réponses après le test LWSCache, puis corriger les autorisations de l’hébergement si nécessaire ; attend la modification des réglages LWS par le propriétaire.
 - [x] Séparer le contexte de session du composant de connexion pour éviter l’écran blanc « AcademyAuth is required » sur toutes les pages utilisatrices.
 - [x] Diagnostiquer l’échec de connexion après authentification et préciser le message d’erreur ; accès au profil bloqué car Authorization est absent des en-têtes CORS autorisés.
 - [ ] Autoriser les origines SPA dans les paramètres Oredy Class sur oredytech.com, puis vérifier une connexion réelle ; attend la modification des paramètres WordPress par le propriétaire.
