@@ -4,7 +4,7 @@ import { ArrowRight, ArrowUpRight, Mail, MapPin, ShieldCheck, Eye, EyeOff } from
 import { Button } from '@/components/ui/button';
 import { api } from '@/lib/wordpress/client';
 import { AcademyLayout, PageHeading, usePageTitle } from './Shared';
-import { useAcademyAuth } from './Auth';
+import { useAcademyAuth } from './AuthContext';
 export function AccountPage() {
   const location=useLocation(); const navigate=useNavigate(); const {login}=useAcademyAuth();
   const register=location.pathname.includes('inscription'); const forgot=location.pathname.includes('mot-de-passe-oublie'); const reset=location.pathname.includes('reinitialiser');

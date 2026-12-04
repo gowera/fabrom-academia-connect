@@ -5,7 +5,7 @@ import { ArrowRight, BookOpen, Check, ChevronLeft, ChevronRight, Lock, ExternalL
 import { Button } from '@/components/ui/button';
 import { api, safeUrl } from '@/lib/wordpress/client';
 import type { Enrollment, CourseProgress, Curriculum, CalendarEvent, Certificate, Notification, Student } from '@/lib/wordpress/types';
-import { useAcademyAuth } from './Auth';
+import { useAcademyAuth } from './AuthContext';
 import { DataState } from './Shared';
 import { WorkspaceHeading } from './Workspace';
 

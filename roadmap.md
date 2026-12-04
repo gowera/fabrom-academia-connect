@@ -1,4 +1,5 @@
 # Transformation FABROM ACCADEMY
+- [x] Séparer le contexte de session du composant de connexion pour éviter l’écran blanc « AcademyAuth is required » sur toutes les pages utilisatrices.
 - [x] Diagnostiquer l’échec de connexion après authentification et préciser le message d’erreur ; accès au profil bloqué car Authorization est absent des en-têtes CORS autorisés.
 - [ ] Autoriser les origines SPA dans les paramètres Oredy Class sur oredytech.com, puis vérifier une connexion réelle ; attend la modification des paramètres WordPress par le propriétaire.
 - [ ] Remplacer toutes les pages actives de l’ancien site par la nouvelle plateforme WordPress.

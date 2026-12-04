@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link, NavLink, Navigate, Outlet, useLocation } from 'react-router-dom';
 import { LayoutDashboard, BookOpen, CalendarDays, ClipboardCheck, Award, Bell, UserRound, LogOut, Menu, X, ArrowUpRight, TrendingUp, Library, MessagesSquare } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { useAcademyAuth } from './Auth';
+import { useAcademyAuth } from './AuthContext';
 import { Logo, usePageTitle } from './Shared';
 
 const links = [

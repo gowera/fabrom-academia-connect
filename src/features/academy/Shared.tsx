@@ -4,7 +4,7 @@ import { ArrowUpRight, ArrowRight, Menu, X, Globe2, BookOpen, RefreshCw, WifiOff
 import { Button } from '@/components/ui/button';
 import { wordpressAdminUrl } from '@/lib/wordpress/client';
 import logo from '@/assets/fabrom-logo.png.asset.json';
-import { useAcademyAuth } from './Auth';
+import { useAcademyAuth } from './AuthContext';
 import { AcademyNavigation } from './Navigation';
 export function Logo({ compact = false }: { compact?: boolean }) { return <Link to="/" className="academy-logo" aria-label="FABROM ACCADEMY — Accueil"><img src={logo.url} alt="" width={52} height={52} /><span>FABROM<span className={compact ? 'hidden sm:block' : ''}>ACCADEMY</span></span></Link>; }
 const nav = [['/', 'Accueil'], ['/formations', 'Formations'], ['/a-propos', 'L’académie'], ['/contact', 'Contact']];
