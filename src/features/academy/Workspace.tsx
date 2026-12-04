@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link, NavLink, Navigate, Outlet, useLocation } from 'react-router-dom';
-import { LayoutDashboard, BookOpen, CalendarDays, ClipboardCheck, Award, Bell, UserRound, LogOut, Menu, X, ArrowUpRight, TrendingUp, Library, MessagesSquare } from 'lucide-react';
+import { LayoutDashboard, BookOpen, CalendarDays, ClipboardCheck, Award, Bell, UserRound, LogOut, Menu, X, ArrowUpRight, TrendingUp, Library, MessagesSquare } from './GoogleIcons';
 import { Button } from '@/components/ui/button';
 import { toast } from 'sonner';
 import { useAcademyAuth } from './AuthContext';

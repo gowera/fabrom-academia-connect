@@ -11,7 +11,7 @@ npm ci
 npm run dev
 ```
 
-Le serveur Vite est disponible sur `http://localhost:8080`.
+Le serveur Vite est disponible sur `http://localhost:5173`. Si ce port est occupé, Vite sélectionne automatiquement le suivant.
 
 ## Configuration WordPress
 

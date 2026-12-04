@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
-import { ArrowRight, ArrowUpRight, ShieldCheck, BookOpen } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, ShieldCheck, BookOpen } from './GoogleIcons';
 import { Button } from '@/components/ui/button';
 import { api, wordpressAdminUrl } from '@/lib/wordpress/client';
 import { AcademyLayout, PageHeading, usePageTitle } from './Shared';

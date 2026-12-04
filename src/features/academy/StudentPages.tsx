@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { Link, useParams } from 'react-router-dom';
-import { ArrowRight, BookOpen, Check, ChevronLeft, ChevronRight, Lock, ExternalLink, Award } from 'lucide-react';
+import { ArrowRight, BookOpen, Check, ChevronLeft, ChevronRight, Lock, ExternalLink, Award } from './GoogleIcons';
 import { Button } from '@/components/ui/button';
 import { api, safeUrl } from '@/lib/wordpress/client';
 import type { Enrollment, CourseProgress, Curriculum, CalendarEvent, Certificate, Notification, Student } from '@/lib/wordpress/types';

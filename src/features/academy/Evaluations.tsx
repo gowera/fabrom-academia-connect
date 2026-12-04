@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { Link, useParams } from 'react-router-dom';
-import { ArrowRight, Check, ClipboardCheck } from 'lucide-react';
+import { ArrowRight, Check, ClipboardCheck } from './GoogleIcons';
 import { Button } from '@/components/ui/button';
 import { api } from '@/lib/wordpress/client';
 import { DataState } from './Shared';

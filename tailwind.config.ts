@@ -79,8 +79,8 @@ export default {
 				sm: 'calc(var(--radius) - 4px)'
 			},
 			fontFamily: {
-				sans: ['Open Sans', 'sans-serif'],
-				montserrat: ['Montserrat', 'sans-serif'],
+				sans: ['Roboto', 'sans-serif'],
+				montserrat: ['Roboto', 'sans-serif'],
 			},
 			keyframes: {
 				'accordion-down': {

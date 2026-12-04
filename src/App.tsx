@@ -6,7 +6,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { AcademyAuth } from "@/features/academy/Auth";
 import AcademyHome from "@/features/academy/Home";
-import { CatalogPage, CourseDetailPage } from "@/features/academy/Catalog";
+import { CatalogPage, CourseDetailPage, PaymentReturnPage } from "@/features/academy/Catalog";
 import { AccountPage, InstitutionalPage } from "@/features/academy/PublicPages";
 import { StudentWorkspace } from "@/features/academy/Workspace";
 import { CertificateVerificationPage, TeacherPortalPage, NotFoundPage, UnsupportedStudentPage } from "@/features/academy/UtilityPages";
@@ -28,6 +28,7 @@ const App = () => (
             <Route path="/formations" element={<CatalogPage />} />
             <Route path="/formations/:id" element={<CourseDetailPage />} />
             <Route path="/formations/:level/:id" element={<CourseDetailPage />} />
+            <Route path="/paiement/retour" element={<PaymentReturnPage />} />
             {['a-propos', 'contact', 'faq', 'diplomes', 'actualites', 'conditions', 'confidentialite'].map(path => <Route key={path} path={`/${path}`} element={<InstitutionalPage />} />)}
             {['connexion', 'inscription', 'mot-de-passe-oublie', 'reinitialiser'].map(path => <Route key={path} path={`/espace-etudiant/${path}`} element={<AccountPage />} />)}
             <Route path="/certificats/verifier" element={<CertificateVerificationPage />} />
