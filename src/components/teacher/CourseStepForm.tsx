@@ -25,6 +25,10 @@ interface StepFormData {
   scheduledDate?: Date;
 }
 
+const examTypes: NonNullable<CourseStepContent["data"]["examType"]>[] = ["multiple-choice", "open", "upload"];
+const meetingPlatforms: NonNullable<CourseStepContent["data"]["meetingPlatform"]>[] = ["google-meet", "zoom", "teams"];
+const stepTypes: StepFormData["type"][] = ["video", "document", "tp", "exam", "meeting"];
+
 const CourseStepForm = ({ step, onSave, onCancel }: CourseStepFormProps) => {
   const [selectedFile, setSelectedFile] = useState<File | null>(null);
   const [contentData, setContentData] = useState<CourseStepContent['data']>({});
@@ -289,7 +293,10 @@ const CourseStepForm = ({ step, onSave, onCancel }: CourseStepFormProps) => {
               <Label className="text-slate-300">Type d'examen</Label>
               <Select 
                 value={contentData.examType || 'open'} 
-                onValueChange={(value) => setContentData(prev => ({ ...prev, examType: value as any }))}
+                onValueChange={(value) => {
+                  const examType = examTypes.find((option) => option === value);
+                  if (examType) setContentData(prev => ({ ...prev, examType }));
+                }}
               >
                 <SelectTrigger className="bg-slate-700 border-slate-600 text-white">
                   <SelectValue />
@@ -332,7 +339,10 @@ const CourseStepForm = ({ step, onSave, onCancel }: CourseStepFormProps) => {
               <Label className="text-slate-300">Plateforme de rencontre</Label>
               <Select 
                 value={contentData.meetingPlatform || 'google-meet'} 
-                onValueChange={(value) => setContentData(prev => ({ ...prev, meetingPlatform: value as any }))}
+                onValueChange={(value) => {
+                  const meetingPlatform = meetingPlatforms.find((option) => option === value);
+                  if (meetingPlatform) setContentData(prev => ({ ...prev, meetingPlatform }));
+                }}
               >
                 <SelectTrigger className="bg-slate-700 border-slate-600 text-white">
                   <SelectValue />
@@ -425,7 +435,10 @@ const CourseStepForm = ({ step, onSave, onCancel }: CourseStepFormProps) => {
 
           <div>
             <Label className="text-slate-300">Type d'étape *</Label>
-            <Select value={watchedType} onValueChange={(value) => setValue("type", value as any)}>
+            <Select value={watchedType} onValueChange={(value) => {
+              const type = stepTypes.find((option) => option === value);
+              if (type) setValue("type", type);
+            }}>
               <SelectTrigger className="bg-slate-600 border-slate-500 text-white">
                 <SelectValue />
               </SelectTrigger>

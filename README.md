@@ -1,73 +1,30 @@
-# Welcome to your Lovable project
+# FABROM ACCADEMY
 
-## Project info
+Application web de formation en ligne construite avec React, TypeScript, Vite et Tailwind CSS. Les cours, inscriptions et données étudiantes proviennent du plugin WordPress Oredy Class ; l’administration des formateurs reste sur WordPress.
 
-**URL**: https://lovable.dev/projects/d73eb5ee-d82a-4217-be74-7d35d442c65b
+## Développement
 
-## How can I edit this code?
-
-There are several ways of editing your application.
-
-**Use Lovable**
-
-Simply visit the [Lovable Project](https://lovable.dev/projects/d73eb5ee-d82a-4217-be74-7d35d442c65b) and start prompting.
-
-Changes made via Lovable will be committed automatically to this repo.
-
-**Use your preferred IDE**
-
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
-
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
-
-Follow these steps:
+Prérequis : Node.js 18+ et npm.
 
 ```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
-
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
-
-# Step 3: Install the necessary dependencies.
-npm i
-
-# Step 4: Start the development server with auto-reloading and an instant preview.
+npm ci
 npm run dev
 ```
 
-**Edit a file directly in GitHub**
+Le serveur Vite est disponible sur `http://localhost:8080`.
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
+## Configuration WordPress
 
-**Use GitHub Codespaces**
+L’application utilise `https://oredytech.com` par défaut. Pour viser une autre installation, copiez `.env.example` vers `.env` et définissez `VITE_WORDPRESS_API_URL`. Les fichiers `.env` locaux ne sont pas suivis par Git.
 
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
+L’origine du site doit être autorisée dans les réglages CORS du plugin Oredy Class. Les appels authentifiés nécessitent notamment l’en-tête `Authorization` et la méthode `PATCH`. Les essais de connexion réels dépendent d’un compte étudiant et des réglages de l’hébergement.
 
-## What technologies are used for this project?
+## Vérifications
 
-This project is built with:
+```sh
+npm test
+npm run lint
+npm run build
+```
 
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
-
-## How can I deploy this project?
-
-Simply open [Lovable](https://lovable.dev/projects/d73eb5ee-d82a-4217-be74-7d35d442c65b) and click on Share -> Publish.
-
-## Can I connect a custom domain to my Lovable project?
-
-Yes, you can!
-
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
-
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/tips-tricks/custom-domain#step-by-step-guide)
+Les tests couvrent le contexte d’authentification de l’académie et le client/configuration WordPress.

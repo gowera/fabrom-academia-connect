@@ -1,6 +1,7 @@
 
 import React from "react";
 import { Link } from "react-router-dom";
+import type { LucideIcon } from "lucide-react";
 import {
   Home,
   BookOpen,
@@ -18,7 +19,7 @@ import {
 interface NavigationItem {
   id: string;
   label: string;
-  icon: React.ComponentType<any>;
+  icon: LucideIcon;
 }
 
 interface StudentSidebarProps {

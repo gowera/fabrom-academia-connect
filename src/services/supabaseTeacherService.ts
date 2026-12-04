@@ -1,4 +1,5 @@
 import { supabase } from "@/integrations/supabase/client";
+import type { Database } from "@/integrations/supabase/types";
 
 interface TeacherRegistrationData {
   firstName: string;
@@ -75,7 +76,10 @@ export const getTeacherProfile = async (userId: string) => {
   }
 };
 
-export const updateTeacherProfile = async (userId: string, updates: any) => {
+export const updateTeacherProfile = async (
+  userId: string,
+  updates: Database["public"]["Tables"]["teachers"]["Update"]
+) => {
   try {
     const { error } = await supabase
       .from('teachers')

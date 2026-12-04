@@ -111,10 +111,10 @@ const StudentRegistrationForm = () => {
       });
 
       navigate("/espace-etudiant/tableau-de-bord");
-    } catch (error: any) {
+    } catch (error: unknown) {
       toast({
         title: "Erreur d'inscription",
-        description: error.message,
+        description: error instanceof Error ? error.message : "Une erreur est survenue pendant l'inscription.",
         variant: "destructive",
       });
     } finally {

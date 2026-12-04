@@ -3,7 +3,7 @@ import { doc, setDoc, getDoc, updateDoc } from 'firebase/firestore';
 import { ref, uploadBytes, getDownloadURL } from 'firebase/storage';
 import { updateProfile } from 'firebase/auth';
 import { db, storage, auth } from '@/lib/firebase';
-import { StudentProfile, RegistrationFormData } from '@/types/student';
+import type { StudentProfile, RegistrationFormData } from '@/types/student';
 
 export const createStudentProfile = async (
   userId: string, 
@@ -11,7 +11,7 @@ export const createStudentProfile = async (
 ): Promise<void> => {
   try {
     // Upload documents to Firebase Storage
-    const documentUrls: any = {};
+    const documentUrls: StudentProfile["documents"] = {};
     
     if (formData.documents.diploma) {
       const diplomaRef = ref(storage, `students/${userId}/diploma/${formData.documents.diploma.name}`);

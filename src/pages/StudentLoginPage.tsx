@@ -30,7 +30,7 @@ const StudentLoginPage = () => {
         description: "Bienvenue dans votre espace étudiant",
       });
       navigate("/espace-etudiant/tableau-de-bord");
-    } catch (error: any) {
+    } catch {
       toast({
         title: "Erreur",
         description: "Email ou mot de passe incorrect",

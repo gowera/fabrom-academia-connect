@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link, NavLink, Navigate, Outlet, useLocation } from 'react-router-dom';
 import { LayoutDashboard, BookOpen, CalendarDays, ClipboardCheck, Award, Bell, UserRound, LogOut, Menu, X, ArrowUpRight, TrendingUp, Library, MessagesSquare } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { toast } from 'sonner';
 import { useAcademyAuth } from './AuthContext';
 import { Logo, usePageTitle } from './Shared';
 
@@ -35,7 +36,7 @@ export function StudentWorkspace() {
       <nav aria-label="Navigation étudiant">{links.map(([path, label, Icon]) => <NavLink key={path} to={`/espace-etudiant/${path}`}><Icon size={18} className="shrink-0" /><span>{label}</span></NavLink>)}</nav>
       <div className="pt-5 border-t border-sidebar-border space-y-2">
         <Button asChild variant="ghost" className="w-full justify-start text-sidebar-foreground hover:bg-sidebar-accent hover:text-sidebar-foreground"><Link to="/formations">Explorer les formations <ArrowUpRight size={16} /></Link></Button>
-        <Button variant="ghost" className="w-full justify-start text-sidebar-foreground hover:bg-sidebar-accent hover:text-sidebar-foreground" disabled={busy} onClick={async () => { setBusy(true); try { await logout(); } catch { /* Local session is cleared even when the service is unavailable. */ } finally { setBusy(false); } }}><LogOut size={17} />{busy ? 'Déconnexion…' : 'Se déconnecter'}</Button>
+        <Button variant="ghost" className="w-full justify-start text-sidebar-foreground hover:bg-sidebar-accent hover:text-sidebar-foreground" disabled={busy} onClick={async () => { setBusy(true); try { await logout(); } catch (error) { toast.error(error instanceof Error ? error.message : 'La déconnexion du service a échoué. Votre session locale a été fermée.'); } finally { setBusy(false); } }}><LogOut size={17} />{busy ? 'Déconnexion…' : 'Se déconnecter'}</Button>
       </div>
     </aside>
     <div className="academy-workspace-body">

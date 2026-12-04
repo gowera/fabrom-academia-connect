@@ -10,6 +10,8 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Badge } from "@/components/ui/badge";
 import { Quiz, Question, QuestionOption } from "@/types/course";
 
+const questionTypes: Question["type"][] = ["multiple-choice", "true-false", "short-answer", "essay"];
+
 interface QuizBuilderProps {
   quiz?: Quiz;
   onSave: (quiz: Quiz) => void;
@@ -294,7 +296,10 @@ const QuestionForm = ({ question, onSave, onCancel, isEditing }: QuestionFormPro
           <Label className="text-slate-300">Type de question</Label>
           <Select
             value={questionData.type}
-            onValueChange={(value) => setQuestionData({ ...questionData, type: value as any })}
+            onValueChange={(value) => {
+              const type = questionTypes.find((option) => option === value);
+              if (type) setQuestionData({ ...questionData, type });
+            }}
           >
             <SelectTrigger className="bg-slate-600 border-slate-500 text-white">
               <SelectValue />

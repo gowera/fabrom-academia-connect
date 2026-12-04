@@ -14,6 +14,8 @@ import CourseStepForm from "./CourseStepForm";
 import CourseStepItem from "./CourseStepItem";
 import { CourseFormData, CourseStep } from "@/types/course";
 
+const courseLevels: CourseFormData["level"][] = ["licence", "master", "doctorat"];
+
 const AddCourse = () => {
   const [steps, setSteps] = useState<CourseStep[]>([]);
   const [showStepForm, setShowStepForm] = useState(true); // Toujours visible par défaut
@@ -264,8 +266,11 @@ const AddCourse = () => {
             <div>
               <Label className="text-slate-300">Niveau d'enseignement *</Label>
               <Select value={watchedLevel} onValueChange={(value) => {
-                setValue("level", value as any);
-                handleAutoSave();
+                const level = courseLevels.find((option) => option === value);
+                if (level) {
+                  setValue("level", level);
+                  handleAutoSave();
+                }
               }}>
                 <SelectTrigger className="bg-slate-700 border-slate-600 text-white">
                   <SelectValue placeholder="Sélectionner le niveau" />

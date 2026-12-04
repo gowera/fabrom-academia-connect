@@ -1,5 +1,6 @@
 import { supabase } from "@/integrations/supabase/client";
-import { RegistrationFormData } from "@/types/student";
+import type { RegistrationFormData, StudentProfile } from "@/types/student";
+import type { Database } from "@/integrations/supabase/types";
 
 export const createStudentAccount = async (formData: RegistrationFormData) => {
   try {
@@ -20,7 +21,7 @@ export const createStudentAccount = async (formData: RegistrationFormData) => {
     if (!authData.user) throw new Error("User creation failed");
 
     // Upload documents if any
-    const documentUrls: any = {};
+    const documentUrls: StudentProfile["documents"] = {};
     
     if (formData.documents.diploma && authData.user.id) {
       const diplomaPath = `${authData.user.id}/diploma/${formData.documents.diploma.name}`;
@@ -94,7 +95,10 @@ export const getStudentProfile = async (userId: string) => {
   }
 };
 
-export const updateStudentProfile = async (userId: string, updates: any) => {
+export const updateStudentProfile = async (
+  userId: string,
+  updates: Database["public"]["Tables"]["students"]["Update"]
+) => {
   try {
     const { error } = await supabase
       .from('students')

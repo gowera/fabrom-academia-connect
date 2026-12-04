@@ -77,7 +77,7 @@ const TeacherRegistrationModal = ({ isOpen, onClose, onBackToLogin }: TeacherReg
 
       onClose();
       navigate("/espace-enseignant/tableau-de-bord");
-    } catch (error: any) {
+    } catch {
       toast({
         title: "Erreur d'inscription",
         description: "Une erreur est survenue lors de l'inscription.",

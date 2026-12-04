@@ -9,8 +9,8 @@ export interface StudentProfile {
   program: string;
   studyLevel: 'L1' | 'L2' | 'L3';
   documents: {
-    diploma?: File;
-    academicDocuments?: File[];
+    diploma?: string;
+    academicDocuments?: string[];
   };
   termsAccepted: boolean;
   createdAt: string;

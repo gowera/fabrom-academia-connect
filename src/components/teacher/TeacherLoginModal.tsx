@@ -37,7 +37,7 @@ const TeacherLoginModal = ({ isOpen, onClose }: TeacherLoginModalProps) => {
       });
       onClose();
       navigate("/espace-enseignant/tableau-de-bord");
-    } catch (error: any) {
+    } catch {
       toast({
         title: "Erreur de connexion",
         description: "Vérifiez vos identifiants et réessayez.",
