@@ -32,7 +32,7 @@ export class WordPressClient {
       if (authenticated && path === '/auth/me') {
         throw new WordPressError('Impossible de charger votre profil depuis oredytech.com. Votre connexion ne peut pas être finalisée. Si le problème persiste, contactez l’académie : formation@oredytech.com.', 0, 'profile_network_error');
       }
-      throw new WordPressError('Le service de FABROM ACCADEMY sur oredytech.com est inaccessible. Veuillez réessayer dans un instant.', 0);
+      throw new WordPressError('Le service de FABROM ACADÉMIE sur oredytech.com est inaccessible. Veuillez réessayer dans un instant.', 0);
     }
     if (response.status === 401 && authenticated && this.tokens && retry) {
       try {

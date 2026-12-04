@@ -1,4 +1,4 @@
-# FABROM ACCADEMY
+# FABROM ACADÉMIE
 
 Application web de formation en ligne construite avec React, TypeScript, Vite et Tailwind CSS. Les cours, inscriptions et données étudiantes proviennent du plugin WordPress Oredy Class ; l’administration des formateurs reste sur WordPress.
 

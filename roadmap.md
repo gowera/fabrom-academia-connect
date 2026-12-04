@@ -1,4 +1,4 @@
-# Transformation FABROM ACCADEMY
+# Transformation FABROM ACADÉMIE
 - [ ] Assombrir le bas de page et vérifier sa lisibilité sur ordinateur et mobile.
 - [ ] Vérifier les autorisations après suppression des caches et la possibilité d’inscription directe à un cours.
 - [x] Vérifier le blocage sur LWS : Authorization et PATCH absents des autorisations renvoyées ; instructions de test temporaire sans LWSCache fournies.
